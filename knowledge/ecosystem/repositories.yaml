@@ -1,0 +1,74 @@
+version: "1.0"
+repositories:
+  - id: 500-ai-agents-projects
+    name: 500-AI-Agents-Projects
+    owner: ashishpatel26
+    url: https://github.com/ashishpatel26/500-AI-Agents-Projects
+    description: Curated index of AI agent projects across industries and frameworks with small five-file runnable examples.
+    languages: [Python]
+    frameworks: [langgraph, crewai, autogen, agno]
+    license: MIT
+    verification_level: L1
+    provenance_status: source_verified
+    requires_paid_api: true
+    security_notes: Treat community examples as educational prototypes; add human gates and synthetic data before enterprise use.
+  - id: awesome-ai-agent-use-cases
+    name: AwesomeAIAgentUseCases
+    owner: NageshMashette
+    url: https://github.com/NageshMashette/AwesomeAIAgentUseCases
+    description: Industry-mapped overview of flagship AI agent use cases across 18+ verticals.
+    languages: [Markdown]
+    frameworks: [other]
+    license: MIT
+    verification_level: L1
+    provenance_status: source_verified
+    requires_paid_api: false
+    security_notes: High-level catalog only; does not define system boundaries, datasets, or evaluation bars.
+  - id: fetchai-innovation-lab-examples
+    name: innovation-lab-examples
+    owner: fetchai
+    url: https://github.com/fetchai/innovation-lab-examples
+    description: Runnable examples for uAgents, agent-to-agent (A2A), MCP, payments, RAG, and browser control.
+    languages: [Python]
+    frameworks: [uagents, mcp]
+    license: Apache-2.0
+    verification_level: L1
+    provenance_status: source_verified
+    requires_paid_api: true
+    security_notes: Use local fixtures for counterparty and payment dry-runs before connecting external endpoints.
+  - id: langgraph
+    name: langgraph
+    owner: langchain-ai
+    url: https://github.com/langchain-ai/langgraph
+    description: Stateful graph orchestration framework for controlled agent workflows, retries, and human-in-the-loop interrupts.
+    languages: [Python, TypeScript]
+    frameworks: [langgraph]
+    license: MIT
+    verification_level: L2
+    provenance_status: source_verified
+    requires_paid_api: false
+    security_notes: Supports local Ollama models and deterministic state checkpoints.
+  - id: pydantic-ai
+    name: pydantic-ai
+    owner: pydantic
+    url: https://github.com/pydantic/pydantic-ai
+    description: Type-safe Python agent framework built around Pydantic v2 structured outputs and dependency injection.
+    languages: [Python]
+    frameworks: [pydantic-ai]
+    license: MIT
+    verification_level: L2
+    provenance_status: source_verified
+    requires_paid_api: false
+    security_notes: Strong schema enforcement reduces malformed tool calls and output drift.
+  - id: deepeval
+    name: deepeval
+    owner: confident-ai
+    url: https://github.com/confident-ai/deepeval
+    description: Pytest-compatible LLM evaluation framework for faithfulness, hallucination, and RAG metrics.
+    languages: [Python]
+    frameworks: [deepeval]
+    license: Apache-2.0
+    verification_level: L1
+    provenance_status: source_verified
+    requires_paid_api: false
+    security_notes: Always pair LLM-as-a-judge metrics with deterministic span and boundary checks.

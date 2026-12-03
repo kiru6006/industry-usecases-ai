@@ -144,6 +144,92 @@ async function fetchJson<T>(url: string): Promise<T> {
   return res.json() as Promise<T>;
 }
 
+export interface TechnologyOut {
+  id: string;
+  name: string;
+  category_order: number;
+  summary: string;
+  capabilities: string[];
+  algorithms: {
+    id: string;
+    name: string;
+    problem_category: string;
+    purpose: string;
+    prerequisites: string[];
+    working_principle: string;
+    limitations: string[];
+    metrics: string[];
+  }[];
+}
+
+export interface ArchitecturePatternOut {
+  id: string;
+  name: string;
+  category: string;
+  agent_topology_slug: string | null;
+  summary: string;
+  components: string[];
+  advantages: string[];
+  disadvantages: string[];
+  failure_modes: string[];
+  cost_profile: string;
+}
+
+export interface RepositoryOut {
+  id: string;
+  name: string;
+  owner: string;
+  url: string;
+  description: string;
+  languages: string[];
+  frameworks: string[];
+  license: string;
+  verification_level: string;
+  provenance_status: string;
+  requires_paid_api: boolean;
+  security_notes: string;
+}
+
+export interface DatasetOut {
+  id: string;
+  name: string;
+  source_platform: string;
+  url: string;
+  format: string;
+  size_label: string;
+  license: string;
+  access_restrictions: string;
+  privacy_notes: string;
+  synthetic_alternative: string;
+  industries: string[];
+  verification_level: string;
+}
+
+export interface ReviewItemOut {
+  id: string;
+  entity_type: string;
+  candidate_id: string;
+  canonical_url: string | null;
+  provenance_status: string;
+  review_status: string;
+  reviewer: string | null;
+  review_notes: string | null;
+  created_at: string;
+}
+
+async function postJson<T>(url: string, body: unknown): Promise<T> {
+  const res = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  if (!res.ok) {
+    const text = await res.text();
+    throw new Error(`API ${res.status}: ${text}`);
+  }
+  return res.json() as Promise<T>;
+}
+
 export const api = {
   health: () => fetchJson<HealthResponse>("/api/v1/health"),
   industries: (search?: string) => {
@@ -164,4 +250,11 @@ export const api = {
   compareUseCases: (ids: string[]) =>
     fetchJson<UseCaseDetail[]>(`/api/v1/use-cases/compare?ids=${encodeURIComponent(ids.join(","))}`),
   search: (q: string) => fetchJson<SearchResponse>(`/api/v1/search?q=${encodeURIComponent(q)}&limit=20`),
+  technologies: () => fetchJson<TechnologyOut[]>("/api/v1/technologies"),
+  architectures: () => fetchJson<ArchitecturePatternOut[]>("/api/v1/architectures"),
+  repositories: () => fetchJson<RepositoryOut[]>("/api/v1/repositories"),
+  datasets: () => fetchJson<DatasetOut[]>("/api/v1/datasets"),
+  reviews: () => fetchJson<ReviewItemOut[]>("/api/v1/admin/reviews"),
+  decideReview: (id: string, decision: "approved" | "rejected" | "revision_requested", notes: string) =>
+    postJson(`/api/v1/admin/reviews/${encodeURIComponent(id)}/decision`, { decision, notes }),
 };

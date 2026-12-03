@@ -5,11 +5,16 @@ import {
   BookOpen,
   Building2,
   Compass,
+  Cpu,
+  Database,
+  GitBranch,
   GitCompare,
   Home,
   Layers,
   Menu,
+  Network,
   Search,
+  ShieldCheck,
   X,
 } from "lucide-react";
 import { api } from "../services/api";
@@ -19,6 +24,11 @@ const NAV_ITEMS = [
   { to: "/industries", label: "Industries", icon: Building2 },
   { to: "/use-cases", label: "Use Cases", icon: Layers },
   { to: "/use-cases/compare", label: "Compare", icon: GitCompare },
+  { to: "/technologies", label: "Technologies", icon: Cpu },
+  { to: "/architectures", label: "Architectures", icon: Network },
+  { to: "/repositories", label: "GitHub Repos", icon: GitBranch },
+  { to: "/datasets", label: "Datasets", icon: Database },
+  { to: "/admin", label: "Admin Queue", icon: ShieldCheck },
   { to: "/start", label: "Engineer Start", icon: BookOpen },
 ];
 

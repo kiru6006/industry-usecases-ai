@@ -16,6 +16,7 @@ from backend.app.core.config import settings
 from backend.app.core.database import build_engine, init_database, make_session_factory
 from backend.app.models.catalog import CompileMetadata
 from backend.app.modules.catalog.router import router as catalog_router
+from backend.app.modules.ecosystem.router import router as ecosystem_router
 
 
 def create_app(
@@ -73,6 +74,7 @@ def create_app(
         )
 
     app.include_router(catalog_router)
+    app.include_router(ecosystem_router)
     return app
 
 

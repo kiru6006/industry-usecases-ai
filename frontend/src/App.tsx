@@ -8,6 +8,13 @@ import { UseCasesPage } from "./features/use-cases/UseCasesPage";
 import { UseCaseDetailPage } from "./features/use-cases/UseCaseDetailPage";
 import { ComparePage } from "./features/use-cases/ComparePage";
 import { StartPage } from "./features/start/StartPage";
+import {
+  AdminReviewsPage,
+  ArchitecturesPage,
+  DatasetsPage,
+  RepositoriesPage,
+  TechnologiesPage,
+} from "./features/ecosystem/EcosystemPages";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -29,6 +36,11 @@ export const App: React.FC = () => (
           <Route path="/use-cases" element={<UseCasesPage />} />
           <Route path="/use-cases/compare" element={<ComparePage />} />
           <Route path="/use-cases/:id" element={<UseCaseDetailPage />} />
+          <Route path="/technologies" element={<TechnologiesPage />} />
+          <Route path="/architectures" element={<ArchitecturesPage />} />
+          <Route path="/repositories" element={<RepositoriesPage />} />
+          <Route path="/datasets" element={<DatasetsPage />} />
+          <Route path="/admin" element={<AdminReviewsPage />} />
           <Route path="/start" element={<StartPage />} />
         </Route>
       </Routes>

@@ -1,0 +1,127 @@
+version: "1.0"
+technologies:
+  - id: machine-learning
+    name: Machine Learning
+    category_order: 1
+    summary: Classical supervised and unsupervised models for structured tabular prediction, clustering, and anomaly detection.
+    capabilities: [Classification, Regression, Clustering, Anomaly detection]
+  - id: deep-learning
+    name: Deep Learning
+    category_order: 2
+    summary: Multi-layer neural architectures including CNNs, RNNs, and transformers for high-dimensional signals.
+    capabilities: [Neural networks, CNN, RNN, Transformers]
+  - id: nlp
+    name: Natural Language Processing
+    category_order: 3
+    summary: Text classification, named entity recognition, structured extraction, and semantic similarity.
+    capabilities: [NER, Text classification, Extraction, Sentiment analysis]
+  - id: computer-vision
+    name: Computer Vision
+    category_order: 4
+    summary: Visual inspection, object detection, segmentation, and OCR for images and video streams.
+    capabilities: [Object detection, Segmentation, OCR, Visual inspection]
+  - id: generative-ai
+    name: Generative AI
+    category_order: 5
+    summary: Foundation models for grounded drafting, summarization, code synthesis, and structured output generation.
+    capabilities: [Drafting, Summarization, Code generation, Structured output]
+  - id: rag
+    name: Retrieval-Augmented Generation
+    category_order: 6
+    summary: Grounding model outputs in verified documents via hybrid keyword and vector retrieval with citations.
+    capabilities: [Knowledge retrieval, Grounding, Reranking, Document intelligence]
+  - id: agentic-ai
+    name: Agentic AI
+    category_order: 7
+    summary: Bounded tool-calling, stateful routing, verification loops, and human-gated task execution.
+    capabilities: [Tool calling, Planning, Stateful orchestration, Human-in-the-loop]
+  - id: forecasting
+    name: Forecasting & Time Series
+    category_order: 8
+    summary: Temporal modeling for demand, load, inventory, and operational capacity planning.
+    capabilities: [Demand forecasting, Load forecasting, Anomaly detection]
+  - id: optimization
+    name: Optimization & Decision Science
+    category_order: 9
+    summary: Deterministic linear programming, constraint satisfaction, routing, and scheduling solvers.
+    capabilities: [Scheduling, Vehicle routing, Resource allocation, Constraint solvers]
+  - id: multimodal-ai
+    name: Multimodal AI
+    category_order: 10
+    summary: Joint reasoning over combined text, image, audio, video, and complex layout documents.
+    capabilities: [Document vision, Audio-text fusion, Video understanding]
+  - id: graph-intelligence
+    name: Graph Intelligence
+    category_order: 11
+    summary: Knowledge graphs, entity resolution, fraud rings, and relationship-aware retrieval.
+    capabilities: [Knowledge graphs, Relationship analysis, Graph ML]
+  - id: speech-audio
+    name: Speech & Audio AI
+    category_order: 12
+    summary: Speech recognition, diarization, call transcription, and acoustic anomaly detection.
+    capabilities: [ASR, Transcription, Audio classification]
+
+algorithms:
+  - id: xgboost-gradient-boosting
+    technology_id: machine-learning
+    name: XGBoost / Gradient Boosted Trees
+    problem_category: Predict a numerical value or category on tabular data
+    purpose: High-accuracy classification and regression on structured enterprise tables.
+    prerequisites: [Clean tabular features, Labeled historical outcomes, Train/validation split]
+    working_principle: Sequentially trains shallow decision trees that correct residual errors of prior trees with L1/L2 regularization.
+    limitations: [Does not extrapolate beyond observed feature ranges, Requires careful leakage prevention]
+    metrics: [AUROC, F1, Precision/Recall, RMSE, MAE]
+  - id: isolation-forest
+    technology_id: machine-learning
+    name: Isolation Forest
+    problem_category: Identify unusual activities
+    purpose: Unsupervised anomaly detection for transactions, telemetry, and security logs.
+    prerequisites: [Numeric feature vectors, Expected contamination rate estimate]
+    working_principle: Randomly partitions feature space; anomalies isolate in fewer splits than dense normal points.
+    limitations: [Sensitive to high-dimensional noise, Requires domain calibration of alert threshold]
+    metrics: [Precision@K, False Positive Rate, PR-AUC]
+  - id: hybrid-search
+    technology_id: rag
+    name: Hybrid Search + Reranking (BM25 + Dense Vectors)
+    problem_category: Answer questions from documents
+    purpose: Combines exact lexical matching (BM25/FTS5) with semantic embeddings and cross-encoder reranking.
+    prerequisites: [Chunked source corpus with stable span IDs, Lexical index, Optional embedding model]
+    working_principle: Retrieves candidates from both lexical and vector indexes, merges via Reciprocal Rank Fusion, then reranks top-k passages.
+    limitations: [Poor chunking destroys table/clause boundaries, Stale indexes cause wrong answers]
+    metrics: [Recall@K, MRR, nDCG, Context Precision]
+  - id: structured-llm-extraction
+    technology_id: nlp
+    name: Schema-Constrained LLM Extraction with Span Verification
+    problem_category: Extract information from text
+    purpose: Extracts typed JSON fields paired with verbatim source quotes verified deterministically.
+    prerequisites: [Strict JSON Schema/Pydantic model, Source text with span offsets]
+    working_principle: Constrains model output to typed schema requiring verbatim quotes, then verifies exact substring presence in source text.
+    limitations: [Higher latency than regex/NER, Must reject unverified claims rather than guess]
+    metrics: [Field Exact Match, Span Accuracy, Hallucination Rate]
+  - id: linear-programming-cp-sat
+    technology_id: optimization
+    name: Linear Programming & Constraint Solvers (OR-Tools CP-SAT)
+    problem_category: Allocate limited resources
+    purpose: Computes mathematically feasible schedules, dock sequences, and recovery plans under hard constraints.
+    prerequisites: [Formal objective function, Explicit hard/soft constraints, Clean numeric inputs]
+    working_principle: Uses branch-and-bound and constraint propagation to find optimal or provably feasible assignments.
+    limitations: [Requires precise constraint formulation, Infeasible constraints need relaxation rules]
+    metrics: [Objective Value, Constraint Violations (must be 0), Solve Time]
+  - id: evidence-matching
+    technology_id: rag
+    name: Deterministic & NLI Evidence Verification
+    problem_category: Verify generated information
+    purpose: Checks whether each generated claim is entailed by cited source spans.
+    prerequisites: [Claim decomposition, Source document spans]
+    working_principle: Splits generated output into atomic claims and verifies substring/entailment against allowed source passages.
+    limitations: [Numeric and subtle clinical contradictions require deterministic cross-checks]
+    metrics: [Claim-level Precision, Claim-level Recall, Unsupported Claim Rate]
+  - id: rule-based-risk-scoring
+    technology_id: optimization
+    name: Configurable Deterministic Risk Scoring Engine
+    problem_category: Prioritize operational or security risk
+    purpose: Computes transparent, auditable priority scores from explicit business weights and policy SLAs.
+    prerequisites: [Normalized asset criticality, Exposure flags, Written SLA policy]
+    working_principle: Applies versioned deterministic formulas and hard-gate overrides so identical inputs always yield identical priority ranks.
+    limitations: [Weights require periodic governance review, Does not discover novel unstructured patterns]
+    metrics: [Deterministic Reproducibility (100%), SLA Breach Recall, Analyst Agreement]

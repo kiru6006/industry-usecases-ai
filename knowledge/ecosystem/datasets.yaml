@@ -1,0 +1,74 @@
+version: "1.0"
+datasets:
+  - id: cuad-contracts
+    name: CUAD (Contract Understanding Atticus Dataset)
+    source_platform: Atticus Project / Hugging Face
+    url: https://www.atticusprojectai.org/cuad
+    format: PDF / JSON
+    size_label: 510 commercial contracts, 13,000+ labeled clauses
+    license: CC BY 4.0
+    access_restrictions: Publicly downloadable; verify commercial redistribution terms
+    privacy_notes: Public SEC-sourced contracts; no private client privilege data.
+    synthetic_alternative: Ten synthetic NDAs with planted liability cap and renewal clauses.
+    industries: [legal, supply-chain]
+    verification_level: L1
+  - id: mimic-iv
+    name: MIMIC-IV Clinical Database
+    source_platform: PhysioNet
+    url: https://physionet.org/content/mimiciv/
+    format: CSV / Relational
+    size_label: De-identified ICU & hospital clinical records
+    license: PhysioNet Credentialed Health Data License
+    access_restrictions: Requires CITI training and credentialed PhysioNet DUA
+    privacy_notes: Strictly regulated clinical data; never upload to external public LLM APIs.
+    synthetic_alternative: Synthea synthetic FHIR bundles + fictional discharge packet PDFs.
+    industries: [healthcare]
+    verification_level: L1
+  - id: cicids2017
+    name: CICIDS2017 Intrusion Detection Dataset
+    source_platform: Canadian Institute for Cybersecurity
+    url: https://www.unb.ca/cic/datasets/ids-2017.html
+    format: PCAP / CSV
+    size_label: Labeled network flow telemetry
+    license: Academic / Research (verify commercial use)
+    access_restrictions: Public academic download
+    privacy_notes: Lab-generated traffic; defensive anomaly/classification research only.
+    synthetic_alternative: Synthetic 100-finding vulnerability CSV + 30-asset CMDB fixture.
+    industries: [cybersecurity]
+    verification_level: L1
+  - id: nasa-cmapss
+    name: NASA C-MAPSS Turbofan Degradation
+    source_platform: NASA Open Data
+    url: https://data.nasa.gov/
+    format: Text / CSV time series
+    size_label: Multi-sensor run-to-failure engine cycles
+    license: Public Domain (US Government)
+    access_restrictions: Open access
+    privacy_notes: Simulated sensor telemetry; safe for public demos.
+    synthetic_alternative: Synthetic plant historian CSV with injected temperature excursions.
+    industries: [manufacturing, aviation]
+    verification_level: L1
+  - id: m5-forecasting
+    name: M5 Retail Demand Forecasting
+    source_platform: Kaggle
+    url: https://www.kaggle.com/competitions/m5-forecasting-accuracy
+    format: CSV
+    size_label: Hierarchical daily SKU sales across 3,049 products
+    license: Kaggle Competition Rules
+    access_restrictions: Kaggle account required
+    privacy_notes: Aggregated retail POS series; no customer PII.
+    synthetic_alternative: Synthetic 50-SKU weekly POS + promo CSV fixture.
+    industries: [retail, supply-chain]
+    verification_level: L1
+  - id: mvtec-ad
+    name: MVTec Anomaly Detection (MVTec AD)
+    source_platform: MVTec
+    url: https://www.mvtec.com/company/research/datasets/mvtec-ad
+    format: High-res PNG images + masks
+    size_label: 5,354 industrial inspection images across 15 object categories
+    license: CC BY-NC-SA 4.0 (Non-Commercial)
+    access_restrictions: Non-commercial research license only
+    privacy_notes: Industrial object photos; no personal data.
+    synthetic_alternative: Synthetic defect log CSV for non-CV shift clustering demos.
+    industries: [manufacturing]
+    verification_level: L1

@@ -1,0 +1,112 @@
+version: "1.0"
+patterns:
+  - id: single-tool-agent
+    name: Single Tool-Calling Agent
+    category: agentic
+    agent_topology_slug: single-tool-agent
+    summary: One agent with a short read-only tool loop for catalog Q&A, policy lookup, and table explanation.
+    components: [Prompt + Schema, Read-Only Tools, Audit Logger]
+    advantages: [Low latency, Simple to debug and evaluate]
+    disadvantages: [Fails when retries, critique, or human gates are required]
+    failure_modes: [Tool loop runaway, Answering without calling lookup tool]
+    cost_profile: Low
+  - id: extract-cite-verify
+    name: Extract-Cite-Verify Pipeline
+    category: rag
+    agent_topology_slug: extract-cite-verify
+    summary: Structured field extraction paired with mandatory verbatim source spans checked by a deterministic verifier.
+    components: [Document Parser, Structured Extractor, Deterministic Span Verifier]
+    advantages: [Auditable span-level grounding, High precision for regulated documents]
+    disadvantages: [Higher latency due to verification pass]
+    failure_modes: [Fabricated quote spans, Missed cross-page clauses]
+    cost_profile: Medium
+  - id: retrieve-draft-escalate
+    name: Retrieve-Draft-Escalate Router
+    category: agentic
+    agent_topology_slug: retrieve-draft-escalate
+    summary: Retrieves policy/case context, classifies risk, and either drafts a cited response or escalates with reason code.
+    components: [Hybrid Retriever, Risk Classifier, Drafter, Escalation Queue Gate]
+    advantages: [First-class escalation precision, Safe production on-ramp]
+    disadvantages: [Requires well-defined escalation taxonomy]
+    failure_modes: [Fluently answering mandatory-escalation cases, Over-escalating routine tickets]
+    cost_profile: Low-Medium
+  - id: role-crew
+    name: Multi-Role Drafter & Skeptic Crew
+    category: agentic
+    agent_topology_slug: role-crew
+    summary: Two or three roles with opposing incentives (minimum drafter + skeptic rejecting unsupported claims).
+    components: [Source Corpus, Drafter Role, Skeptic Verifier Role]
+    advantages: [Catches unsupported synthesis claims before human review]
+    disadvantages: [Higher token cost; ceremony if roles share one prompt]
+    failure_modes: [Sycophantic critic rubber-stamping weak drafts]
+    cost_profile: Medium-High
+  - id: supervisor
+    name: Supervisor-Specialist Router
+    category: agentic
+    agent_topology_slug: supervisor
+    summary: Central router delegating distinct work types to specialized sub-agents with isolated toolsets.
+    components: [Supervisor Router, Domain Specialists, Result Merger]
+    advantages: [Clean tool isolation across genuinely distinct domains]
+    disadvantages: [Routing errors cascade; harder end-to-end eval]
+    failure_modes: [Misrouted specialist, Context loss across handoffs]
+    cost_profile: High
+  - id: solver-backed
+    name: Deterministic Solver + Narrative Layer
+    category: optimization
+    agent_topology_slug: solver-backed
+    summary: Pure deterministic script or constraint solver computes feasible plans/scores; LLM only explains solver output.
+    components: [Deterministic Solver/SQL, Immutable Result JSON, Narrative Explainer]
+    advantages: [100% numeric fidelity, Zero math hallucination]
+    disadvantages: [Requires formalizing constraints upfront]
+    failure_modes: [Narrator inventing numbers outside solver JSON]
+    cost_profile: Low
+  - id: counterparty
+    name: Counterparty / A2A / MCP Protocol Agent
+    category: agentic
+    agent_topology_slug: counterparty
+    summary: Discovers, messages, or transacts with a second autonomous agent or remote protocol endpoint with strict timeouts.
+    components: [Protocol Client (uAgents/A2A/MCP), Message Schema Validator, Timeout & Fallback Handler, Human Release Gate]
+    advantages: [Enables cross-organization agent interoperability]
+    disadvantages: [External reliability and trust boundaries add complexity]
+    failure_modes: [Unverified counterparty responses, Unbounded payment/booking side effects]
+    cost_profile: Medium-High
+  - id: ui-operator
+    name: Dry-Run UI / Browser Operator
+    category: agentic
+    agent_topology_slug: ui-operator
+    summary: Automates form filling against local fixtures with mandatory human confirmation before submission.
+    components: [Fixture Browser Driver, Field Mapper, Human Submit Confirmation Gate]
+    advantages: [Bridges legacy portals lacking APIs]
+    disadvantages: [Brittle to DOM changes; unsafe without dry-run gates]
+    failure_modes: [Accidental live form submission, Prompt injection via webpage DOM]
+    cost_profile: Medium
+  - id: traditional-ml-pipeline
+    name: Traditional ML Pipeline
+    category: ml
+    agent_topology_slug: null
+    summary: Feature engineering + tabular ML (XGBoost, Logistic Regression, Isolation Forest) for numeric prediction and classification.
+    components: [Feature Pipeline, Model Trainer, Drift Monitor, Batch/Online Scorer]
+    advantages: [Sub-10ms inference, Predictable cost, Superior on tabular data]
+    disadvantages: [Does not handle unstructured free text without NLP features]
+    failure_modes: [Target leakage, Distribution drift]
+    cost_profile: Very Low
+  - id: hybrid-rag
+    name: Hybrid RAG (Lexical + Semantic + Rerank)
+    category: rag
+    agent_topology_slug: null
+    summary: Enterprise knowledge retrieval combining BM25/FTS5, vector similarity, reranking, and citation grounding.
+    components: [Document Chunker, Lexical + Vector Index, Reranker, Cited Generator]
+    advantages: [Handles both exact IDs/codes and semantic paraphrases]
+    disadvantages: [Requires ingestion freshness pipeline]
+    failure_modes: [Stale chunks, Missing citations]
+    cost_profile: Low-Medium
+  - id: human-in-the-loop
+    name: Human-in-the-Loop Approval Workflow
+    category: verification
+    agent_topology_slug: null
+    summary: Stateful workflow pausing execution before any irreversible write or outward communication for explicit human sign-off.
+    components: [Draft Generator, Approval Queue, Audit Trail, Controlled Executor]
+    advantages: [Mandatory control for regulated domains]
+    disadvantages: [Introduces human review latency]
+    failure_modes: [Approval fatigue if draft quality is low]
+    cost_profile: Low

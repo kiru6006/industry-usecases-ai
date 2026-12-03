@@ -21,6 +21,13 @@ from backend.app.models.catalog import (
     UseCase,
     UseCaseVersion,
 )
+from backend.app.models.ecosystem import (
+    Algorithm,
+    ArchitecturePattern,
+    DatasetResource,
+    RepositoryResource,
+    Technology,
+)
 from scripts.validate_knowledge import (
     load_yaml,
     parse_markdown_front_matter,
@@ -107,6 +114,66 @@ def _rebuild_fts_index(db: Session) -> None:
                 "kw": " ".join(str(p) for p in kw_parts),
                 "body": uc.markdown_body,
                 "status": uc.editorial_status,
+            },
+        )
+
+    for algo in db.scalars(select(Algorithm)).all():
+        db.execute(
+            text(
+                "INSERT INTO search_index (entity_type, entity_id, title, summary, keywords, body, editorial_status) "
+                "VALUES ('algorithm', :id, :title, :summary, :kw, :body, 'ready')"
+            ),
+            {
+                "id": algo.id,
+                "title": algo.name,
+                "summary": algo.purpose,
+                "kw": f"{algo.technology_id} {algo.problem_category}",
+                "body": algo.working_principle,
+            },
+        )
+
+    for pat in db.scalars(select(ArchitecturePattern)).all():
+        db.execute(
+            text(
+                "INSERT INTO search_index (entity_type, entity_id, title, summary, keywords, body, editorial_status) "
+                "VALUES ('pattern', :id, :title, :summary, :kw, :body, 'ready')"
+            ),
+            {
+                "id": pat.id,
+                "title": pat.name,
+                "summary": pat.summary,
+                "kw": f"{pat.category} {pat.agent_topology_slug or ''}",
+                "body": " ".join(pat.components_json),
+            },
+        )
+
+    for repo in db.scalars(select(RepositoryResource)).all():
+        db.execute(
+            text(
+                "INSERT INTO search_index (entity_type, entity_id, title, summary, keywords, body, editorial_status) "
+                "VALUES ('repository', :id, :title, :summary, :kw, :body, 'ready')"
+            ),
+            {
+                "id": repo.id,
+                "title": f"{repo.owner}/{repo.name}",
+                "summary": repo.description,
+                "kw": " ".join([repo.license, repo.verification_level, *repo.frameworks_json]),
+                "body": repo.security_notes,
+            },
+        )
+
+    for ds in db.scalars(select(DatasetResource)).all():
+        db.execute(
+            text(
+                "INSERT INTO search_index (entity_type, entity_id, title, summary, keywords, body, editorial_status) "
+                "VALUES ('dataset', :id, :title, :summary, :kw, :body, 'ready')"
+            ),
+            {
+                "id": ds.id,
+                "title": ds.name,
+                "summary": f"{ds.source_platform} ({ds.format}) — {ds.size_label}",
+                "kw": " ".join([ds.license, *ds.industries_json]),
+                "body": f"{ds.privacy_notes} {ds.synthetic_alternative}",
             },
         )
 
@@ -346,6 +413,124 @@ def compile_knowledge(engine: Engine, knowledge_dir: Path) -> CompileReport:
         db.execute(delete(Sector).where(Sector.id.not_in(active_sec_ids)))
         db.execute(delete(Industry).where(Industry.id.not_in(active_ind_ids)))
         db.execute(delete(BusinessFunction).where(BusinessFunction.id.not_in(active_fn_ids)))
+
+        # 5. Compile optional ecosystem YAML files (technologies, architectures, repos, datasets)
+        eco_dir = knowledge_dir / "ecosystem"
+        if (eco_dir / "technologies.yaml").exists():
+            tech_yaml = load_yaml(eco_dir / "technologies.yaml")
+            tech_ids: set[str] = set()
+            for t in tech_yaml.get("technologies", []):
+                h = _stable_hash(t)
+                all_hashes.append(h)
+                tech_ids.add(t["id"])
+                db.merge(
+                    Technology(
+                        id=t["id"],
+                        name=t["name"],
+                        category_order=int(t["category_order"]),
+                        summary=t["summary"],
+                        capabilities_json=t.get("capabilities", []),
+                        content_hash=h,
+                    )
+                )
+            db.flush()
+            algo_ids: set[str] = set()
+            for a in tech_yaml.get("algorithms", []):
+                h = _stable_hash(a)
+                all_hashes.append(h)
+                algo_ids.add(a["id"])
+                db.merge(
+                    Algorithm(
+                        id=a["id"],
+                        technology_id=a["technology_id"],
+                        name=a["name"],
+                        problem_category=a["problem_category"],
+                        purpose=a["purpose"],
+                        prerequisites_json=a.get("prerequisites", []),
+                        working_principle=a["working_principle"],
+                        limitations_json=a.get("limitations", []),
+                        metrics_json=a.get("metrics", []),
+                        content_hash=h,
+                    )
+                )
+            db.execute(delete(Algorithm).where(Algorithm.id.not_in(algo_ids)))
+            db.execute(delete(Technology).where(Technology.id.not_in(tech_ids)))
+
+        if (eco_dir / "architectures.yaml").exists():
+            arch_yaml = load_yaml(eco_dir / "architectures.yaml")
+            pat_ids: set[str] = set()
+            for p in arch_yaml.get("patterns", []):
+                h = _stable_hash(p)
+                all_hashes.append(h)
+                pat_ids.add(p["id"])
+                db.merge(
+                    ArchitecturePattern(
+                        id=p["id"],
+                        name=p["name"],
+                        category=p["category"],
+                        agent_topology_slug=p.get("agent_topology_slug"),
+                        summary=p["summary"],
+                        components_json=p.get("components", []),
+                        advantages_json=p.get("advantages", []),
+                        disadvantages_json=p.get("disadvantages", []),
+                        failure_modes_json=p.get("failure_modes", []),
+                        cost_profile=p["cost_profile"],
+                        content_hash=h,
+                    )
+                )
+            db.execute(delete(ArchitecturePattern).where(ArchitecturePattern.id.not_in(pat_ids)))
+
+        if (eco_dir / "repositories.yaml").exists():
+            repo_yaml = load_yaml(eco_dir / "repositories.yaml")
+            repo_ids: set[str] = set()
+            for r in repo_yaml.get("repositories", []):
+                h = _stable_hash(r)
+                all_hashes.append(h)
+                repo_ids.add(r["id"])
+                db.merge(
+                    RepositoryResource(
+                        id=r["id"],
+                        name=r["name"],
+                        owner=r["owner"],
+                        url=r["url"],
+                        description=r["description"],
+                        languages_json=r.get("languages", []),
+                        frameworks_json=r.get("frameworks", []),
+                        license=r["license"],
+                        verification_level=r["verification_level"],
+                        provenance_status=r["provenance_status"],
+                        requires_paid_api=bool(r.get("requires_paid_api", False)),
+                        security_notes=r["security_notes"],
+                        content_hash=h,
+                    )
+                )
+            db.execute(delete(RepositoryResource).where(RepositoryResource.id.not_in(repo_ids)))
+
+        if (eco_dir / "datasets.yaml").exists():
+            ds_yaml = load_yaml(eco_dir / "datasets.yaml")
+            ds_ids: set[str] = set()
+            for d in ds_yaml.get("datasets", []):
+                h = _stable_hash(d)
+                all_hashes.append(h)
+                ds_ids.add(d["id"])
+                db.merge(
+                    DatasetResource(
+                        id=d["id"],
+                        name=d["name"],
+                        source_platform=d["source_platform"],
+                        url=d["url"],
+                        format=d["format"],
+                        size_label=d["size_label"],
+                        license=d["license"],
+                        access_restrictions=d["access_restrictions"],
+                        privacy_notes=d["privacy_notes"],
+                        synthetic_alternative=d["synthetic_alternative"],
+                        industries_json=d.get("industries", []),
+                        verification_level=d["verification_level"],
+                        content_hash=h,
+                    )
+                )
+            db.execute(delete(DatasetResource).where(DatasetResource.id.not_in(ds_ids)))
 
         compile_hash = _stable_hash(all_hashes)
         meta = db.get(CompileMetadata, "singleton")
