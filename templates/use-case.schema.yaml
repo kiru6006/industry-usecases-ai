@@ -1,0 +1,89 @@
+# Front matter for templates/use-case.md and future content/use-cases/<id>.md.
+# The markdown body carries the narrative. This schema is the part a future app indexes.
+# Unknown keys are rejected. Omitted optional keys are empty, not implied.
+
+id: string # kebab-case, stable, unique. Never rename; supersede with supersedes.
+title: string
+summary: string # one sentence a senior engineer can repeat
+industry: string # slug from docs/TAXONOMY.md
+sector: string # slug from that industry
+status: enum [draft, review, ready]
+difficulty: enum [beginner, intermediate, advanced]
+sensitivity: enum [public, internal, confidential, regulated]
+
+patterns:
+  type: string[] # slugs from SPEC.md § Patterns. First entry is the primary pattern.
+  min: 1
+
+frameworks:
+  recommended: enum [langgraph, crewai, autogen, agno, llamaindex, uagents, other]
+  also: string[] # same enum, may be empty
+
+actors:
+  primary: string # the person who invokes the agent
+  approver: string # the person who accepts a write or a high-impact draft. Use "none" only when the agent cannot write and cannot send.
+
+job:
+  trigger: string # the event that starts a run
+  frequency: string # per shift, per ticket, per filing, and so on
+  current_workaround: string
+  done_when: string # observable outcome in the user's unit of work
+
+boundary:
+  in_scope: string[]
+  out_of_scope: string[]
+  reads: string[] # systems or files the agent may read
+  writes: string[] # systems the agent may change. Empty means draft-only.
+  human_gates: string[] # the actions that require a person
+
+topology:
+  type: string # same slug as patterns[0]
+  roles:
+    - name: string
+      responsibility: string
+  handoff: string # how work moves between roles, in one paragraph
+
+data:
+  systems_of_record: string[]
+  demo_dataset: string # what the one-week build uses instead of production data
+  prompt_allowed: string[]
+  prompt_forbidden: string[]
+
+state:
+  session: string[] # kept for one run
+  case: string[] # kept across runs of the same case, ticket, or matter
+  never_store: string[]
+
+controls:
+  refusals: string[] # inputs or intents the agent must decline
+  audit: string[] # fields written to the audit log on every run
+  regulations: string[] # name the regime and the obligation in plain language. Empty only when sensitivity is public.
+
+evaluation:
+  golden_set: string # size, source, and labeling rule
+  metrics:
+    - name: string
+      definition: string
+      demo_bar: string # the number or rule the one-week demo must hit
+  baseline: string # what the agent is compared with
+  failure_that_blocks_demo: string
+
+stack:
+  week_one: string # libraries and the entrypoint shape
+  production_direction: string
+  counterparty: string # agent-to-agent, payments, or MCP counterparty. "none" when the agent is single-party.
+
+references:
+  - title: string
+    url: string
+    use: string # what to study in that repo. One sentence.
+
+week_one:
+  user: string
+  source: string
+  decision: string
+  deliverable: string # the artifact a reviewer can run or read
+  non_goals: string[]
+
+supersedes: string # optional id of the dossier this replaces
+related: string[] # optional dossier ids
