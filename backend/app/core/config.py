@@ -19,6 +19,8 @@ class Settings(BaseSettings):
     knowledge_dir: Path = REPO_ROOT / "knowledge"
     auth_mode: Literal["local", "oidc"] = "local"
     llm_provider: Literal["none", "ollama", "openai", "anthropic", "gemini"] = "none"
+    ollama_base_url: str = "http://localhost:11434"
+    ollama_model: str = "qwen2.5:7b-instruct"
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
 
     @property

@@ -11,6 +11,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from sqlalchemy import select
 
+from backend.app.ai.provider import LLMProvider, build_llm_provider
 from backend.app.compiler.compile_knowledge import compile_knowledge
 from backend.app.core.config import settings
 from backend.app.core.database import build_engine, init_database, make_session_factory
@@ -27,6 +28,7 @@ def create_app(
     database_url: str | None = None,
     knowledge_dir: Path | None = None,
     auto_compile: bool = True,
+    llm_provider: LLMProvider | None = None,
 ) -> FastAPI:
     db_url = database_url or settings.database_url
     k_dir = knowledge_dir or settings.knowledge_dir
@@ -38,6 +40,11 @@ def create_app(
         session_factory = make_session_factory(engine)
         app.state.engine = engine
         app.state.session_factory = session_factory
+        app.state.llm_provider = llm_provider or build_llm_provider(
+            settings.llm_provider,
+            ollama_base_url=settings.ollama_base_url,
+            ollama_model=settings.ollama_model,
+        )
 
         if auto_compile:
             with session_factory() as db:
