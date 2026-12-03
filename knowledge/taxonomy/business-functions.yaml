@@ -1,0 +1,74 @@
+version: "1.0"
+business_functions:
+  - id: human-resources
+    name: Human Resources
+    description: Recruiting, employee onboarding, policy guidance, and workforce planning.
+    ai_opportunities: [Employee support, Skills mapping, Workforce planning]
+  - id: finance-and-accounting
+    name: Finance & Accounting
+    description: Ledger reconciliation, invoice verification, variance reporting, and anomaly checks.
+    ai_opportunities: [Reconciliation, Invoice processing, Anomaly detection]
+  - id: sales
+    name: Sales
+    description: Account research, lead qualification, and opportunity intelligence.
+    ai_opportunities: [Lead qualification, Opportunity intelligence]
+  - id: marketing
+    name: Marketing
+    description: Audience segmentation, campaign attribution, and content brief drafting.
+    ai_opportunities: [Customer segmentation, Campaign analysis]
+  - id: customer-service
+    name: Customer Service
+    description: Ticket triage, policy-grounded response drafting, and escalation routing.
+    ai_opportunities: [Ticket classification, Support assistants]
+  - id: procurement
+    name: Procurement
+    description: Vendor quote comparison, contract clause checks, and purchase verification.
+    ai_opportunities: [Vendor analysis, Purchase order verification]
+  - id: operations
+    name: Operations
+    description: Workflow monitoring, exception triage, and capacity optimization.
+    ai_opportunities: [Process optimization, Exception detection]
+  - id: legal
+    name: Legal
+    description: Contract clause extraction, matter chronologies, and regulatory research.
+    ai_opportunities: [Contract review, Regulatory research]
+  - id: risk-management
+    name: Risk Management
+    description: Operational, financial, and security risk identification and prioritization.
+    ai_opportunities: [Risk identification, Prioritization scoring]
+  - id: compliance
+    name: Compliance
+    description: Regulatory obligation mapping and audit evidence verification.
+    ai_opportunities: [Obligation mapping, Evidence verification]
+  - id: internal-audit
+    name: Internal Audit
+    description: Control testing, sample selection, and transaction anomaly review.
+    ai_opportunities: [Control testing, Transaction analysis]
+  - id: it-operations
+    name: IT Operations
+    description: Incident triage, runbook retrieval, and root-cause analysis support.
+    ai_opportunities: [Root cause analysis, Incident management]
+  - id: cybersecurity
+    name: Cybersecurity
+    description: Defensive alert correlation, exposure prioritization, and access reviews.
+    ai_opportunities: [Threat analysis, Access reviews, Exposure prioritization]
+  - id: research-and-development
+    name: Research & Development
+    description: Literature discovery, protocol verification, and experiment synthesis.
+    ai_opportunities: [Literature discovery, Experiment analysis]
+  - id: project-management
+    name: Project Management
+    description: Dependency tracking, milestone risk detection, and status synthesis.
+    ai_opportunities: [Dependency analysis, Delay prediction]
+  - id: supply-chain
+    name: Supply Chain
+    description: Supplier risk monitoring, demand forecasting, and inventory recovery.
+    ai_opportunities: [Supplier risks, Demand and inventory forecasting]
+  - id: knowledge-management
+    name: Knowledge Management
+    description: Enterprise search, cited Q&A, and document intelligence.
+    ai_opportunities: [Enterprise search, Document intelligence]
+  - id: quality-assurance
+    name: Quality Assurance
+    description: Defect clustering, acceptance check generation, and regression review.
+    ai_opportunities: [Defect classification, Test generation]

@@ -1,0 +1,279 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://industry-agent-studio/schemas/use-case.schema.json",
+  "title": "Unified AI Use-Case Dossier & Blueprint Schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "title",
+    "summary",
+    "industry",
+    "sector",
+    "status",
+    "completeness_tier",
+    "verification_level",
+    "provenance_status",
+    "difficulty",
+    "sensitivity",
+    "patterns",
+    "frameworks",
+    "actors",
+    "job",
+    "ai_assessment",
+    "boundary",
+    "topology",
+    "data",
+    "state",
+    "controls",
+    "evaluation",
+    "stack",
+    "references",
+    "week_one"
+  ],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "title": { "type": "string", "minLength": 5 },
+    "summary": { "type": "string", "minLength": 15 },
+    "version": { "type": "string", "default": "1.0" },
+    "industry": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "sector": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "secondary_industries": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" }
+    },
+    "business_functions": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" }
+    },
+    "technologies": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" }
+    },
+    "algorithms": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" }
+    },
+    "status": { "type": "string", "enum": ["draft", "review", "ready", "deprecated"] },
+    "completeness_tier": { "type": "string", "enum": ["discovery", "blueprint", "dossier"] },
+    "verification_level": { "type": "string", "enum": ["L0", "L1", "L2", "L3", "L4"] },
+    "provenance_status": {
+      "type": "string",
+      "enum": [
+        "source_verified",
+        "expert_reviewed",
+        "ai_generated",
+        "execution_verified",
+        "illustrative",
+        "outdated",
+        "unverified"
+      ]
+    },
+    "difficulty": { "type": "string", "enum": ["beginner", "intermediate", "advanced"] },
+    "sensitivity": { "type": "string", "enum": ["public", "internal", "confidential", "regulated"] },
+    "patterns": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "enum": [
+          "single-tool-agent",
+          "extract-cite-verify",
+          "retrieve-draft-escalate",
+          "role-crew",
+          "supervisor",
+          "solver-backed",
+          "counterparty",
+          "ui-operator",
+          "traditional-ml-pipeline",
+          "batch-prediction",
+          "real-time-inference",
+          "document-intelligence",
+          "basic-rag",
+          "hybrid-rag",
+          "graph-rag",
+          "corrective-rag",
+          "structured-llm-extraction",
+          "multimodal-pipeline",
+          "event-driven-ai",
+          "edge-ai",
+          "ai-verification-pipeline",
+          "evaluator-optimizer",
+          "human-in-the-loop"
+        ]
+      }
+    },
+    "frameworks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["recommended", "also"],
+      "properties": {
+        "recommended": { "type": "string", "minLength": 2 },
+        "also": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "actors": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["primary", "approver"],
+      "properties": {
+        "primary": { "type": "string", "minLength": 2 },
+        "approver": { "type": "string", "minLength": 2 }
+      }
+    },
+    "job": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["trigger", "frequency", "current_workaround", "done_when"],
+      "properties": {
+        "trigger": { "type": "string", "minLength": 5 },
+        "frequency": { "type": "string", "minLength": 3 },
+        "current_workaround": { "type": "string", "minLength": 5 },
+        "done_when": { "type": "string", "minLength": 10 }
+      }
+    },
+    "ai_assessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["necessity", "alternatives", "risk_level"],
+      "properties": {
+        "necessity": { "type": "string", "minLength": 10 },
+        "alternatives": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 3 }
+        },
+        "risk_level": { "type": "string", "enum": ["low", "medium", "high", "critical"] }
+      }
+    },
+    "boundary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["in_scope", "out_of_scope", "reads", "writes", "human_gates"],
+      "properties": {
+        "in_scope": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "out_of_scope": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "reads": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "writes": { "type": "array", "items": { "type": "string" } },
+        "human_gates": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "topology": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "roles", "handoff"],
+      "properties": {
+        "type": { "type": "string", "minLength": 2 },
+        "roles": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "responsibility"],
+            "properties": {
+              "name": { "type": "string", "minLength": 2 },
+              "responsibility": { "type": "string", "minLength": 5 }
+            }
+          }
+        },
+        "handoff": { "type": "string", "minLength": 10 }
+      }
+    },
+    "data": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["systems_of_record", "demo_dataset", "prompt_allowed", "prompt_forbidden"],
+      "properties": {
+        "systems_of_record": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "demo_dataset": { "type": "string", "minLength": 5 },
+        "prompt_allowed": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "prompt_forbidden": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+      }
+    },
+    "state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["session", "case", "never_store"],
+      "properties": {
+        "session": { "type": "array", "items": { "type": "string" } },
+        "case": { "type": "array", "items": { "type": "string" } },
+        "never_store": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+      }
+    },
+    "controls": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["refusals", "audit", "regulations"],
+      "properties": {
+        "refusals": { "type": "array", "minItems": 3, "items": { "type": "string" } },
+        "audit": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "regulations": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "evaluation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["golden_set", "metrics", "baseline", "failure_that_blocks_demo"],
+      "properties": {
+        "golden_set": { "type": "string", "minLength": 10 },
+        "metrics": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "definition", "demo_bar"],
+            "properties": {
+              "name": { "type": "string", "minLength": 2 },
+              "definition": { "type": "string", "minLength": 5 },
+              "demo_bar": { "type": "string", "minLength": 5 }
+            }
+          }
+        },
+        "baseline": { "type": "string", "minLength": 5 },
+        "failure_that_blocks_demo": { "type": "string", "minLength": 10 }
+      }
+    },
+    "stack": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["week_one", "production_direction", "counterparty"],
+      "properties": {
+        "week_one": { "type": "string", "minLength": 5 },
+        "production_direction": { "type": "string", "minLength": 5 },
+        "counterparty": { "type": "string", "minLength": 2 }
+      }
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["title", "url", "use"],
+        "properties": {
+          "title": { "type": "string", "minLength": 2 },
+          "url": { "type": "string", "pattern": "^https?://" },
+          "use": { "type": "string", "minLength": 5 }
+        }
+      }
+    },
+    "week_one": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["user", "source", "decision", "deliverable", "non_goals"],
+      "properties": {
+        "user": { "type": "string", "minLength": 2 },
+        "source": { "type": "string", "minLength": 5 },
+        "decision": { "type": "string", "minLength": 5 },
+        "deliverable": { "type": "string", "minLength": 5 },
+        "non_goals": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+      }
+    },
+    "supersedes": { "type": ["string", "null"] },
+    "related": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" }
+    }
+  }
+}

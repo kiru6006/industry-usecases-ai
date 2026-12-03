@@ -1,0 +1,207 @@
+version: "1.0"
+industries:
+  - id: healthcare
+    name: Healthcare
+    summary: Provider operations, clinical informatics, payer ops, and life sciences workflows around EHR and clinical records.
+    buyer: Provider operations lead or clinical informatics lead
+    default_sensitivity: regulated
+    liability_statement: A licensed clinician owns every diagnosis, clinical order, and patient-facing instruction.
+    regulations: [HIPAA, HITECH, FDA SaMD guidance]
+  - id: finance
+    name: Finance & Banking
+    summary: Markets research, banking ledger reconciliation, wealth operations, and financial risk workflows.
+    buyer: Research lead, controller, or risk officer
+    default_sensitivity: confidential
+    liability_statement: Registered financial professionals and controllers own investment advice, trade execution, and general ledger postings.
+    regulations: [SOX, SEC/FINRA, PCI-DSS, GLBA]
+  - id: insurance
+    name: Insurance
+    summary: Policy clause analysis, claims triage, underwriting support, and fraud investigation.
+    buyer: Claims operations or underwriting lead
+    default_sensitivity: regulated
+    liability_statement: Licensed claims examiners and underwriters own coverage determinations and policy binding decisions.
+    regulations: [State Insurance Regulations, NAIC AI Principles]
+  - id: education
+    name: Education
+    summary: Course-grounded tutoring, student advising outreach, and academic administration.
+    buyer: Faculty member or student-success lead
+    default_sensitivity: regulated
+    liability_statement: Faculty and academic advisors own grading, student records, and policy exceptions.
+    regulations: [FERPA, COPPA]
+  - id: customer-service
+    name: Customer Service
+    summary: Contact-center ticket resolution, account renewal summaries, and trust-and-safety triage.
+    buyer: Support operations manager
+    default_sensitivity: internal
+    liability_statement: Support operations managers own customer refunds, legal escalations, and account enforcement actions.
+    regulations: [GDPR, CCPA, PCI-DSS when payment data appears]
+  - id: retail
+    name: Retail
+    summary: Physical store merchandising, store walk operations, and shelf substitute recommendations.
+    buyer: Merchandising or store-operations lead
+    default_sensitivity: internal
+    liability_statement: Merchandising and store managers own purchase orders, pricing, and labor schedules.
+  - id: e-commerce
+    name: E-Commerce
+    summary: Product catalog Q&A, checkout drop-off analysis, and marketplace seller support.
+    buyer: Digital merchandiser or conversion lead
+    default_sensitivity: internal
+    liability_statement: Digital commerce teams own catalog claims, discounts, and buyer communications.
+    regulations: [PCI-DSS, Consumer Protection Laws]
+  - id: transportation
+    name: Transportation
+    summary: Fleet delay recovery, passenger trip status, and yard/terminal dock sequencing.
+    buyer: Fleet or network operator
+    default_sensitivity: internal
+    liability_statement: Dispatchers and terminal planners own live vehicle dispatch, safety compliance, and passenger refunds.
+  - id: supply-chain
+    name: Supply Chain & Logistics
+    summary: Multi-node exception recovery, procurement quote comparison, and shipment event narration.
+    buyer: Supply planner or procurement lead
+    default_sensitivity: confidential
+    liability_statement: Planners and procurement officers own supplier awards, purchase orders, and customer delivery commitments.
+  - id: manufacturing
+    name: Manufacturing
+    summary: Shift defect clustering, maintenance work-order drafting, and batch deviation explanation.
+    buyer: Plant reliability or quality lead
+    default_sensitivity: internal
+    liability_statement: Plant engineers and technicians own line stoppages, maintenance execution, and process setpoints.
+  - id: energy
+    name: Energy
+    summary: Load shape explanation, alarm flood summarization, and building demand-response recommendations.
+    buyer: Grid analyst, plant dispatcher, or facilities energy manager
+    default_sensitivity: internal
+    liability_statement: Licensed grid operators and plant engineers own bids, control commands, and BMS/SCADA setpoints.
+  - id: agriculture
+    name: Agriculture
+    summary: Crop scouting explanation against label constraints, weather-aware task sequencing, and lot traceability.
+    buyer: Grower, agronomist, or cooperative advisor
+    default_sensitivity: internal
+    liability_statement: Growers and licensed agronomists own chemical application rates and compliance certificates.
+  - id: real-estate
+    name: Real Estate
+    summary: Buyer brief listing comparison, rent-roll variance analysis, and resident maintenance triage.
+    buyer: Broker, asset manager, or property manager
+    default_sensitivity: internal
+    liability_statement: Brokers and property managers own fair-housing compliance, investor reporting, and emergency dispatch.
+    regulations: [Fair Housing Act]
+  - id: hospitality
+    name: Hospitality & Travel
+    summary: Stay planning, hotel rate pace explanation, and pre-arrival guest messaging drafts.
+    buyer: Hotel commercial lead or travel operator
+    default_sensitivity: internal
+    liability_statement: Hospitality staff own confirmed bookings, filed rates, and guest compensation promises.
+    regulations: [PCI-DSS]
+  - id: legal
+    name: Legal
+    summary: Contract clause extraction with spans, matter chronology assembly, and approved memo bank retrieval.
+    buyer: Counsel operations lead or law-firm knowledge lead
+    default_sensitivity: regulated
+    liability_statement: Licensed attorneys own legal advice, privilege determinations, and document sign-off.
+    regulations: [Attorney-Client Privilege, Bar Ethics Rules]
+  - id: human-resources
+    name: Human Resources
+    summary: Evidence-cited résumé skill screening, handbook policy Q&A, and job description drafting.
+    buyer: Recruiting ops lead or HRBP
+    default_sensitivity: regulated
+    liability_statement: Hiring managers and HR leaders own candidate selection, compensation, and policy exceptions.
+    regulations: [EEOC, NYC Local Law 144, EU AI Act High-Risk]
+  - id: entertainment
+    name: Media & Entertainment
+    summary: Catalog-grounded title recommendations, overnight editorial summaries, and contract rights window extraction.
+    buyer: Programming or audience lead
+    default_sensitivity: public
+    liability_statement: Editors and rights teams own published allegations and legal clearance decisions.
+  - id: gaming
+    name: Gaming
+    summary: Live-ops player action explanation, design acceptance checks, and community known-issue drafts.
+    buyer: Live-ops designer or game support lead
+    default_sensitivity: internal
+    liability_statement: Live-ops and community leads own economy grants, moderation actions, and public posts.
+  - id: cybersecurity
+    name: Cybersecurity
+    summary: Defensive alert grouping, patch policy gap analysis, and agent security boundary reviews.
+    buyer: Detection lead or incident commander
+    default_sensitivity: confidential
+    liability_statement: Security analysts and incident commanders own containment actions, vulnerability remediation, and risk sign-off.
+    regulations: [NIST CSF, ISO 27001, SOC 2]
+  - id: software
+    name: Software & IT
+    summary: Checklist-grounded code review, issue triage, and developer documentation/test debugging.
+    buyer: Engineering manager
+    default_sensitivity: internal
+    liability_statement: Software engineers own code merges, production deployments, and incident remediation.
+  - id: research
+    name: Research
+    summary: Corpus-grounded desk research memos, competitive fact tables, and knowledge-base QA with explicit unknown stops.
+    buyer: Analyst, scientist, or chief of staff
+    default_sensitivity: internal
+    liability_statement: Analysts and researchers own published conclusions and source verification.
+  - id: government
+    name: Government & Public Sector
+    summary: Citizen scheme Q&A, grievance classification, and public compliance evidence monitoring.
+    buyer: Agency program director or civic IT lead
+    default_sensitivity: regulated
+    liability_statement: Authorized public officials own benefit determinations, enforcement actions, and official rulings.
+  - id: construction
+    name: Construction
+    summary: Jobsite safety checklist triage, drawing/specification review, and cost variance analysis.
+    buyer: Project controls or safety director
+    default_sensitivity: internal
+    liability_statement: Licensed engineers and site safety officers own structural sign-off and safety stops.
+  - id: infrastructure
+    name: Infrastructure
+    summary: Capital project document search, delay root-cause classification, and expenditure variance analysis.
+    buyer: Infrastructure program manager
+    default_sensitivity: internal
+    liability_statement: Program directors own schedule baselines, contractor penalties, and public fund disbursements.
+  - id: aviation
+    name: Aviation
+    summary: Maintenance log triage, crew/gate disruption recovery options, and cargo documentation checks.
+    buyer: Airline operations or MRO lead
+    default_sensitivity: confidential
+    liability_statement: Certified aviation mechanics, dispatchers, and pilots own airworthiness and flight release decisions.
+    regulations: [FAA, EASA]
+  - id: oil-and-gas
+    name: Oil & Gas
+    summary: Upstream/refinery equipment alarm summarization and HSE incident report briefing.
+    buyer: Operations integrity or HSE lead
+    default_sensitivity: confidential
+    liability_statement: Plant control engineers and HSE officers own shutdowns, safety interlocks, and regulatory filings.
+  - id: telecommunications
+    name: Telecommunications
+    summary: Network incident correlation, field ticket triage, and subscriber churn factor analysis.
+    buyer: NOC lead or customer operations director
+    default_sensitivity: internal
+    liability_statement: Network engineers own traffic rerouting, configuration changes, and customer privacy compliance.
+  - id: pharmaceuticals
+    name: Pharmaceuticals
+    summary: Biomedical literature synthesis, clinical trial protocol checks, and synthetic adverse event extraction.
+    buyer: Pharmacovigilance or clinical development lead
+    default_sensitivity: regulated
+    liability_statement: Qualified medical reviewers and regulatory affairs leads own safety reporting and trial submissions.
+    regulations: [FDA 21 CFR Part 11, GxP, EMA]
+  - id: sports-and-fitness
+    name: Sports & Fitness
+    summary: Training log summarization, biomechanical report explanation, and athlete schedule coordination.
+    buyer: Performance director or coaching staff
+    default_sensitivity: internal
+    liability_statement: Coaches and sports medicine staff own training loads and medical clearance.
+  - id: environmental-services
+    name: Environmental Services
+    summary: Pollution sensor anomaly reporting, waste classification triage, and environmental compliance summaries.
+    buyer: Environmental compliance or sustainability lead
+    default_sensitivity: internal
+    liability_statement: Certified environmental engineers own regulatory disclosures and hazardous waste handling.
+  - id: mining
+    name: Mining
+    summary: Heavy-equipment telemetry triage, maintenance briefing, and site safety inspection summaries.
+    buyer: Mine reliability or safety superintendent
+    default_sensitivity: confidential
+    liability_statement: Mine engineers and safety officers own operational stops and blasting/extraction controls.
+  - id: defence-public-safety
+    name: Defence & Public Safety
+    summary: Emergency dispatch log summarization and disaster resource coordination briefs (non-lethal, defensive).
+    buyer: Emergency management director
+    default_sensitivity: regulated
+    liability_statement: Incident commanders and public safety officials own all emergency dispatch and resource allocation decisions.

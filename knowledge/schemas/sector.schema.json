@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://industry-agent-studio/schemas/sector.schema.json",
+  "title": "Sector Catalogue",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "sectors"],
+  "properties": {
+    "version": { "type": "string", "minLength": 1 },
+    "sectors": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "industry_id",
+          "name",
+          "buyer",
+          "system_of_record",
+          "sensitivity",
+          "first_job",
+          "default_pattern",
+          "week_one_boundary"
+        ],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+          "industry_id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+          "name": { "type": "string", "minLength": 2 },
+          "buyer": { "type": "string", "minLength": 2 },
+          "system_of_record": { "type": "string", "minLength": 3 },
+          "sensitivity": {
+            "type": "string",
+            "enum": ["public", "internal", "confidential", "regulated"]
+          },
+          "first_job": { "type": "string", "minLength": 10 },
+          "default_pattern": {
+            "type": "string",
+            "enum": [
+              "single-tool-agent",
+              "extract-cite-verify",
+              "retrieve-draft-escalate",
+              "role-crew",
+              "supervisor",
+              "solver-backed",
+              "counterparty",
+              "ui-operator",
+              "traditional-ml-pipeline",
+              "batch-prediction",
+              "real-time-inference",
+              "document-intelligence",
+              "basic-rag",
+              "hybrid-rag",
+              "graph-rag",
+              "corrective-rag",
+              "structured-llm-extraction",
+              "multimodal-pipeline",
+              "event-driven-ai",
+              "edge-ai",
+              "ai-verification-pipeline",
+              "evaluator-optimizer",
+              "human-in-the-loop"
+            ]
+          },
+          "week_one_boundary": { "type": "string", "minLength": 5 }
+        }
+      }
+    }
+  }
+}

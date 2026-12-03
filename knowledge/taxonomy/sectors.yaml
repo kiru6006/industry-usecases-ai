@@ -1,0 +1,551 @@
+version: "1.0"
+sectors:
+  - id: clinical-operations
+    industry_id: healthcare
+    name: Clinical Operations
+    buyer: Provider operations lead or clinical informatics lead
+    system_of_record: Discharge PDF plus a synthetic FHIR-like JSON
+    sensitivity: regulated
+    first_job: Turn a discharge packet into a follow-up brief with meds, appointments, and open questions
+    default_pattern: extract-cite-verify
+    week_one_boundary: No diagnosis, no orders, no write to an EHR
+  - id: payer-operations
+    industry_id: healthcare
+    name: Payer Operations
+    buyer: Payer utilization management lead
+    system_of_record: Policy manual and synthetic chart excerpts
+    sensitivity: regulated
+    first_job: Assemble a prior-auth packet from the chart excerpts the policy requires
+    default_pattern: retrieve-draft-escalate
+    week_one_boundary: No auto-submit to a payer
+  - id: life-sciences
+    industry_id: healthcare
+    name: Life Sciences
+    buyer: Clinical operations lead
+    system_of_record: Protocol PDF
+    sensitivity: regulated
+    first_job: Track which protocol sections a feasibility questionnaire actually answers
+    default_pattern: extract-cite-verify
+    week_one_boundary: No subject-level patient data
+  - id: markets-research
+    industry_id: finance
+    name: Markets Research
+    buyer: Equity or credit research lead
+    system_of_record: Public filings and a delayed quote
+    sensitivity: confidential
+    first_job: Write a sourced issuer memo from filings and a price snapshot
+    default_pattern: role-crew
+    week_one_boundary: No orders, no price targets presented as advice
+  - id: banking-operations
+    industry_id: finance
+    name: Banking Operations
+    buyer: Controller or reconciliation lead
+    system_of_record: Two synthetic CSVs
+    sensitivity: confidential
+    first_job: Match a break between two ledger extracts and draft the explanation
+    default_pattern: solver-backed
+    week_one_boundary: No posting to the general ledger
+  - id: wealth
+    industry_id: finance
+    name: Wealth Management
+    buyer: Wealth advisor operations lead
+    system_of_record: Synthetic positions and an investment policy statement
+    sensitivity: regulated
+    first_job: Explain a household allocation drift against an IPS
+    default_pattern: retrieve-draft-escalate
+    week_one_boundary: No trades and no client email
+  - id: claims-and-coverage
+    industry_id: insurance
+    name: Claims & Coverage
+    buyer: Claims operations lead
+    system_of_record: Policy PDF and a synthetic claim
+    sensitivity: regulated
+    first_job: Pull the clauses a claim examiner needs for a coverage question
+    default_pattern: extract-cite-verify
+    week_one_boundary: No coverage determination sent to a claimant
+  - id: teaching
+    industry_id: education
+    name: Teaching
+    buyer: Faculty member
+    system_of_record: Course notes the instructor provided
+    sensitivity: public
+    first_job: Tutor against a known lesson, with the source passage attached
+    default_pattern: extract-cite-verify
+    week_one_boundary: No grades, no claims about the student record
+  - id: student-success
+    industry_id: education
+    name: Student Success
+    buyer: Student-success lead
+    system_of_record: Synthetic case notes
+    sensitivity: regulated
+    first_job: Draft an outreach note from an advisor case notes
+    default_pattern: retrieve-draft-escalate
+    week_one_boundary: Advisor sends the note
+  - id: administration
+    industry_id: education
+    name: Academic Administration
+    buyer: Registrar or academic operations lead
+    system_of_record: Public catalog
+    sensitivity: public
+    first_job: Answer staff questions from the catalog and the academic calendar
+    default_pattern: single-tool-agent
+    week_one_boundary: No policy exceptions granted by the agent
+  - id: contact-center
+    industry_id: customer-service
+    name: Contact Center
+    buyer: Support operations manager
+    system_of_record: Policy markdown and synthetic tickets
+    sensitivity: internal
+    first_job: Draft a reply or escalate, with the policy span attached
+    default_pattern: retrieve-draft-escalate
+    week_one_boundary: Billing disputes, safety, and legal threats always escalate
+  - id: success
+    industry_id: customer-service
+    name: Customer Success
+    buyer: Customer success operations manager
+    system_of_record: Synthetic CRM export
+    sensitivity: internal
+    first_job: Summarize an account open issues before a renewal call
+    default_pattern: single-tool-agent
+    week_one_boundary: No renewal terms offered
+  - id: trust-and-safety
+    industry_id: customer-service
+    name: Trust & Safety
+    buyer: Trust and safety operations lead
+    system_of_record: Synthetic reports and a policy
+    sensitivity: confidential
+    first_job: Classify a report and route it to the right queue
+    default_pattern: retrieve-draft-escalate
+    week_one_boundary: No automated user punishment
+  - id: merchandising
+    industry_id: retail
+    name: Merchandising
+    buyer: Merchandising lead
+    system_of_record: Synthetic POS and inventory
+    sensitivity: internal
+    first_job: Explain a SKU week covering sales, stock, and the promo that was on
+    default_pattern: solver-backed
+    week_one_boundary: No purchase orders placed
+  - id: store-operations
+    industry_id: retail
+    name: Store Operations
+    buyer: Store operations lead
+    system_of_record: Synthetic walk notes
+    sensitivity: internal
+    first_job: Turn a store walk notes into assigned tasks
+    default_pattern: single-tool-agent
+    week_one_boundary: No labor-schedule changes
+  - id: customer-experience
+    industry_id: retail
+    name: Customer Experience
+    buyer: Retail experience lead
+    system_of_record: Catalog and store stock
+    sensitivity: internal
+    first_job: Recommend a substitute when a shelf item is out
+    default_pattern: single-tool-agent
+    week_one_boundary: No price changes
+  - id: catalog
+    industry_id: e-commerce
+    name: Product Catalog
+    buyer: Digital merchandiser
+    system_of_record: Product feed
+    sensitivity: internal
+    first_job: Answer which SKU fits a constraint with the attribute it used
+    default_pattern: extract-cite-verify
+    week_one_boundary: No invented attributes
+  - id: conversion
+    industry_id: e-commerce
+    name: Conversion & Checkout
+    buyer: Conversion lead
+    system_of_record: Synthetic session log
+    sensitivity: internal
+    first_job: Explain a dropped checkout step from session facts
+    default_pattern: single-tool-agent
+    week_one_boundary: No discounts issued
+  - id: marketplace
+    industry_id: e-commerce
+    name: Marketplace Operations
+    buyer: Marketplace operations lead
+    system_of_record: Listing and policy
+    sensitivity: internal
+    first_job: Draft a seller reply to a buyer question from the listing
+    default_pattern: retrieve-draft-escalate
+    week_one_boundary: Seller sends the reply
+  - id: fleet
+    industry_id: transportation
+    name: Fleet Operations
+    buyer: Fleet operator
+    system_of_record: Synthetic routes and a delay event
+    sensitivity: internal
+    first_job: Propose a recovery when a vehicle is late with the constraint it honored
+    default_pattern: solver-backed
+    week_one_boundary: No dispatch message sent
+  - id: passenger
+    industry_id: transportation
+    name: Passenger Operations
+    buyer: Passenger operations lead
+    system_of_record: Synthetic booking and timetable
+    sensitivity: internal
+    first_job: Answer a trip-status question from the timetable and a booking record
+    default_pattern: single-tool-agent
+    week_one_boundary: No refund issued
+  - id: yard-and-terminal
+    industry_id: transportation
+    name: Yard & Terminal
+    buyer: Terminal operations planner
+    system_of_record: Synthetic appointments
+    sensitivity: internal
+    first_job: Sequence trailers at a dock from appointments
+    default_pattern: solver-backed
+    week_one_boundary: Planner accepts the sequence
+  - id: planning
+    industry_id: supply-chain
+    name: Supply Planning
+    buyer: Supply planner
+    system_of_record: Orders, inventory, lanes as CSV
+    sensitivity: confidential
+    first_job: Given one late inbound, propose two feasible recoveries and affected customers
+    default_pattern: solver-backed
+    week_one_boundary: The planner accepts one option
+  - id: procurement
+    industry_id: supply-chain
+    name: Procurement
+    buyer: Procurement lead
+    system_of_record: Contract PDF and a quote
+    sensitivity: confidential
+    first_job: Compare a quote to the contract clauses that govern price and lead time
+    default_pattern: extract-cite-verify
+    week_one_boundary: No award decision
+  - id: logistics-control
+    industry_id: supply-chain
+    name: Logistics Control
+    buyer: Logistics control lead
+    system_of_record: Synthetic event log
+    sensitivity: internal
+    first_job: Narrate why a promised date moved from the event history
+    default_pattern: single-tool-agent
+    week_one_boundary: No customer notification
+  - id: quality
+    industry_id: manufacturing
+    name: Quality Engineering
+    buyer: Plant quality lead
+    system_of_record: Synthetic defect log
+    sensitivity: internal
+    first_job: Cluster a shift defects and cite the work orders involved
+    default_pattern: solver-backed
+    week_one_boundary: No line stoppage by the agent
+  - id: maintenance
+    industry_id: manufacturing
+    name: Plant Maintenance
+    buyer: Plant reliability lead
+    system_of_record: Synthetic historian excerpt
+    sensitivity: internal
+    first_job: Draft a work order from a sensor excursion and last maintenance note
+    default_pattern: retrieve-draft-escalate
+    week_one_boundary: Technician accepts the work order
+  - id: process
+    industry_id: manufacturing
+    name: Process Engineering
+    buyer: Process engineering lead
+    system_of_record: Synthetic batch record
+    sensitivity: confidential
+    first_job: Explain a batch record deviation in the plant own vocabulary
+    default_pattern: extract-cite-verify
+    week_one_boundary: No setpoint changes
+  - id: markets-and-forecast
+    industry_id: energy
+    name: Markets & Load Forecast
+    buyer: Grid analyst
+    system_of_record: Public weather and a synthetic load series
+    sensitivity: internal
+    first_job: Explain tomorrow load shape from weather and history
+    default_pattern: solver-backed
+    week_one_boundary: No bid submitted
+  - id: asset-operations
+    industry_id: energy
+    name: Asset Operations
+    buyer: Plant dispatcher
+    system_of_record: Synthetic alarms
+    sensitivity: internal
+    first_job: Summarize an alarm flood into the few events an operator should read
+    default_pattern: retrieve-draft-escalate
+    week_one_boundary: No control command
+  - id: facilities
+    industry_id: energy
+    name: Facilities Energy
+    buyer: Facilities energy manager
+    system_of_record: Synthetic interval meter
+    sensitivity: internal
+    first_job: Recommend a demand-response window from a building interval data
+    default_pattern: single-tool-agent
+    week_one_boundary: No setpoint written to a BMS
+  - id: crop-advisory
+    industry_id: agriculture
+    name: Crop Advisory
+    buyer: Agronomist or cooperative advisor
+    system_of_record: Synthetic scouting note and a label excerpt
+    sensitivity: internal
+    first_job: Explain a scouting note against crop stage and supplied label constraints
+    default_pattern: extract-cite-verify
+    week_one_boundary: No application rate prescribed beyond supplied label excerpt
+  - id: farm-operations
+    industry_id: agriculture
+    name: Farm Operations
+    buyer: Grower
+    system_of_record: Task list and a public forecast
+    sensitivity: internal
+    first_job: Turn a week jobs into a weather-aware sequence
+    default_pattern: single-tool-agent
+    week_one_boundary: Grower accepts the sequence
+  - id: supply
+    industry_id: agriculture
+    name: Ag Supply & Traceability
+    buyer: Cooperative supply manager
+    system_of_record: Synthetic lot events
+    sensitivity: internal
+    first_job: Draft a lot story from harvest, storage, and shipment events
+    default_pattern: single-tool-agent
+    week_one_boundary: No certificate issued
+  - id: brokerage
+    industry_id: real-estate
+    name: Brokerage
+    buyer: Real estate broker
+    system_of_record: Synthetic listings
+    sensitivity: internal
+    first_job: Compare listings to a written buyer brief and cite listing fields
+    default_pattern: extract-cite-verify
+    week_one_boundary: No steering language, no demographic inference
+  - id: asset-management
+    industry_id: real-estate
+    name: Asset Management
+    buyer: Real estate asset manager
+    system_of_record: Synthetic rent roll
+    sensitivity: confidential
+    first_job: Explain a rent roll variance versus underwriting
+    default_pattern: solver-backed
+    week_one_boundary: No investor letter sent
+  - id: property-management
+    industry_id: real-estate
+    name: Property Management
+    buyer: Property manager
+    system_of_record: Synthetic ticket and a playbook
+    sensitivity: internal
+    first_job: Draft a maintenance triage from a resident message
+    default_pattern: retrieve-draft-escalate
+    week_one_boundary: Emergency language always escalates to a person
+  - id: stay
+    industry_id: hospitality
+    name: Stay & Itinerary
+    buyer: Travel operator or concierge lead
+    system_of_record: Synthetic availability and a preference card
+    sensitivity: internal
+    first_job: Plan a stay from preferences, availability, and house rules
+    default_pattern: role-crew
+    week_one_boundary: No booking without confirmation
+  - id: revenue
+    industry_id: hospitality
+    name: Revenue Management
+    buyer: Hotel commercial lead
+    system_of_record: Synthetic pace report
+    sensitivity: internal
+    first_job: Explain why a night rate moved
+    default_pattern: single-tool-agent
+    week_one_boundary: No rate filed
+  - id: guest-messaging
+    industry_id: hospitality
+    name: Guest Messaging
+    buyer: Guest experience manager
+    system_of_record: Property guide
+    sensitivity: internal
+    first_job: Draft a reply to a pre-arrival question from the property guide
+    default_pattern: retrieve-draft-escalate
+    week_one_boundary: Agent does not promise compensation
+  - id: contracting
+    industry_id: legal
+    name: Contracting
+    buyer: Counsel operations lead
+    system_of_record: Ten synthetic or licensed NDAs
+    sensitivity: regulated
+    first_job: Highlight change of control, liability cap, renewal, and assignment with spans
+    default_pattern: extract-cite-verify
+    week_one_boundary: No safe to sign declaration
+  - id: matter-work
+    industry_id: legal
+    name: Matter Work
+    buyer: Litigation operations lead
+    system_of_record: Synthetic emails
+    sensitivity: regulated
+    first_job: Build a chronology from a small production set
+    default_pattern: extract-cite-verify
+    week_one_boundary: No privilege call by the agent
+  - id: knowledge
+    industry_id: legal
+    name: Legal Knowledge
+    buyer: Law-firm knowledge lead
+    system_of_record: Firm-approved memos, synthetic in the demo
+    sensitivity: regulated
+    first_job: Answer what did we advise last time from an approved memo bank
+    default_pattern: retrieve-draft-escalate
+    week_one_boundary: Memo author is named and agent does not invent a prior position
+  - id: talent
+    industry_id: human-resources
+    name: Talent Acquisition
+    buyer: Recruiting ops lead
+    system_of_record: Job description and synthetic resumes
+    sensitivity: regulated
+    first_job: Structured screen showing which required skills appear in resume with line cited
+    default_pattern: extract-cite-verify
+    week_one_boundary: No rank presented as hiring decision and no protected-class inference
+  - id: employee-experience
+    industry_id: human-resources
+    name: Employee Experience
+    buyer: HRBP
+    system_of_record: Employee handbook
+    sensitivity: internal
+    first_job: Answer policy questions from the handbook
+    default_pattern: retrieve-draft-escalate
+    week_one_boundary: No exception granted
+  - id: people-ops
+    industry_id: human-resources
+    name: People Operations
+    buyer: HR operations lead
+    system_of_record: Level guide
+    sensitivity: internal
+    first_job: Draft a job description from manager bullet notes and a level guide
+    default_pattern: single-tool-agent
+    week_one_boundary: Manager publishes it
+  - id: programming
+    industry_id: entertainment
+    name: Programming
+    buyer: Programming lead
+    system_of_record: Public or synthetic catalog
+    sensitivity: public
+    first_job: Recommend a title from stated taste explaining the match from catalog fields
+    default_pattern: single-tool-agent
+    week_one_boundary: No fabricated cast, year, or availability
+  - id: editorial
+    industry_id: entertainment
+    name: Editorial
+    buyer: Editorial lead
+    system_of_record: Public articles
+    sensitivity: public
+    first_job: Summarize overnight coverage with links
+    default_pattern: role-crew
+    week_one_boundary: No unpublished allegation treated as fact
+  - id: rights
+    industry_id: entertainment
+    name: Rights & Licensing
+    buyer: Rights operations lead
+    system_of_record: Contract excerpt
+    sensitivity: confidential
+    first_job: List which window a contract excerpt grants
+    default_pattern: extract-cite-verify
+    week_one_boundary: No clearance decision
+  - id: live-ops
+    industry_id: gaming
+    name: Live Ops
+    buyer: Live-ops designer
+    system_of_record: Synthetic event log and rules wiki
+    sensitivity: internal
+    first_job: Explain a player failed action from public rules and event log
+    default_pattern: extract-cite-verify
+    week_one_boundary: No economy grants, no exploit instructions
+  - id: design
+    industry_id: gaming
+    name: Game Design
+    buyer: Game design lead
+    system_of_record: Design note
+    sensitivity: internal
+    first_job: Turn a design note into acceptance checks
+    default_pattern: single-tool-agent
+    week_one_boundary: Designer accepts the checks
+  - id: community
+    industry_id: gaming
+    name: Community Management
+    buyer: Community manager
+    system_of_record: Status page
+    sensitivity: public
+    first_job: Draft a response to a known-issue thread from the status page
+    default_pattern: retrieve-draft-escalate
+    week_one_boundary: Community manager posts it
+  - id: detection
+    industry_id: cybersecurity
+    name: Threat Detection
+    buyer: Detection lead
+    system_of_record: Synthetic alerts
+    sensitivity: confidential
+    first_job: Group related alerts and draft an analyst note with evidence IDs
+    default_pattern: retrieve-draft-escalate
+    week_one_boundary: No containment action
+  - id: exposure
+    industry_id: cybersecurity
+    name: Exposure & Vulnerability Management
+    buyer: Vulnerability management lead
+    system_of_record: Synthetic inventory and a patch policy
+    sensitivity: confidential
+    first_job: Compare an asset inventory to a stated patch policy and list prioritized gaps
+    default_pattern: solver-backed
+    week_one_boundary: No scanning instructions or automated patching beyond reading inventory
+  - id: security-engineering
+    industry_id: cybersecurity
+    name: Security Engineering
+    buyer: Security architecture lead
+    system_of_record: Agent design dossier under review
+    sensitivity: confidential
+    first_job: Review an agent design for data leaving the boundary
+    default_pattern: role-crew
+    week_one_boundary: Reviewer files the findings
+  - id: code-review
+    industry_id: software
+    name: Code Review
+    buyer: Engineering manager
+    system_of_record: Fixture diff
+    sensitivity: internal
+    first_job: Review a diff against a written checklist and cite the lines
+    default_pattern: role-crew
+    week_one_boundary: No merge
+  - id: issue-triage
+    industry_id: software
+    name: Issue Triage
+    buyer: Engineering manager
+    system_of_record: Fixture issues
+    sensitivity: internal
+    first_job: Label an issue and name the missing information
+    default_pattern: retrieve-draft-escalate
+    week_one_boundary: No close and no assignment without a person
+  - id: developer-experience
+    industry_id: software
+    name: Developer Experience
+    buyer: Platform engineering lead
+    system_of_record: Repo docs and a failing test log
+    sensitivity: internal
+    first_job: Answer a question from repo docs and failing test output
+    default_pattern: single-tool-agent
+    week_one_boundary: No production deploy
+  - id: desk-research
+    industry_id: research
+    name: Desk Research
+    buyer: Research analyst or chief of staff
+    system_of_record: Folder of sources
+    sensitivity: internal
+    first_job: Produce a memo answering a question only from a supplied corpus
+    default_pattern: role-crew
+    week_one_boundary: Every claim has a span or is marked unknown
+  - id: competitive
+    industry_id: research
+    name: Competitive Intelligence
+    buyer: Strategy analyst
+    system_of_record: Public pages saved to disk
+    sensitivity: public
+    first_job: Extract comparable facts into a table with sources
+    default_pattern: extract-cite-verify
+    week_one_boundary: No scraping behind a login in the week-one slice
+  - id: knowledge-base
+    industry_id: research
+    name: Knowledge Base QA
+    buyer: Knowledge manager
+    system_of_record: Small internal wiki
+    sensitivity: internal
+    first_job: Multi-step question answering with an explicit stop when retrieval is weak
+    default_pattern: retrieve-draft-escalate
+    week_one_boundary: Weak retrieval escalates to unknown

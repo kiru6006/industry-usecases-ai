@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://industry-agent-studio/schemas/industry.schema.json",
+  "title": "Industry Catalogue",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "industries"],
+  "properties": {
+    "version": { "type": "string", "minLength": 1 },
+    "industries": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "summary", "buyer", "default_sensitivity", "liability_statement"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+          "name": { "type": "string", "minLength": 2 },
+          "summary": { "type": "string", "minLength": 10 },
+          "buyer": { "type": "string", "minLength": 2 },
+          "default_sensitivity": {
+            "type": "string",
+            "enum": ["public", "internal", "confidential", "regulated"]
+          },
+          "liability_statement": { "type": "string", "minLength": 10 },
+          "operating_model": { "type": "string" },
+          "regulations": { "type": "array", "items": { "type": "string" } },
+          "isic_code": { "type": ["string", "null"] },
+          "naics_code": { "type": ["string", "null"] },
+          "nic_code": { "type": ["string", "null"] }
+        }
+      }
+    }
+  }
+}
