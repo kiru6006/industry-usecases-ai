@@ -122,3 +122,19 @@ class AuditLog(Base):
     entity_id: Mapped[str] = mapped_column(String(120), nullable=False)
     metadata_json: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict, nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow)
+
+
+class OpportunityAssessment(Base):
+    __tablename__ = "opportunity_assessments"
+
+    id: Mapped[str] = mapped_column(String(64), primary_key=True, default=lambda: str(uuid4()))
+    industry: Mapped[str] = mapped_column(String(64), nullable=False)
+    problem_statement: Mapped[str] = mapped_column(Text, nullable=False)
+    recommended_approach: Mapped[str] = mapped_column(String(160), nullable=False)
+    is_ai_recommended: Mapped[bool] = mapped_column(Boolean, nullable=False)
+    weighted_score: Mapped[float] = mapped_column(nullable=False)
+    verdict: Mapped[str] = mapped_column(String(64), nullable=False)
+    dimensions_json: Mapped[dict[str, int]] = mapped_column(JSON, nullable=False)
+    weights_json: Mapped[dict[str, float]] = mapped_column(JSON, nullable=False)
+    regulatory_gates_json: Mapped[list[str]] = mapped_column(JSON, default=list, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow)

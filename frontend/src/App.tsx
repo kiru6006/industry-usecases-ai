@@ -7,6 +7,7 @@ import { IndustriesPage, IndustryDetailPage } from "./features/industries/Indust
 import { UseCasesPage } from "./features/use-cases/UseCasesPage";
 import { UseCaseDetailPage } from "./features/use-cases/UseCaseDetailPage";
 import { ComparePage } from "./features/use-cases/ComparePage";
+import { FinderPage } from "./features/finder/FinderPage";
 import { StartPage } from "./features/start/StartPage";
 import {
   AdminReviewsPage,
@@ -36,6 +37,7 @@ export const App: React.FC = () => (
           <Route path="/use-cases" element={<UseCasesPage />} />
           <Route path="/use-cases/compare" element={<ComparePage />} />
           <Route path="/use-cases/:id" element={<UseCaseDetailPage />} />
+          <Route path="/finder" element={<FinderPage />} />
           <Route path="/technologies" element={<TechnologiesPage />} />
           <Route path="/architectures" element={<ArchitecturesPage />} />
           <Route path="/repositories" element={<RepositoriesPage />} />

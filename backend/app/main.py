@@ -17,6 +17,7 @@ from backend.app.core.database import build_engine, init_database, make_session_
 from backend.app.models.catalog import CompileMetadata
 from backend.app.modules.catalog.router import router as catalog_router
 from backend.app.modules.ecosystem.router import router as ecosystem_router
+from backend.app.modules.finder.router import router as finder_router
 
 
 def create_app(
@@ -75,6 +76,7 @@ def create_app(
 
     app.include_router(catalog_router)
     app.include_router(ecosystem_router)
+    app.include_router(finder_router)
     return app
 
 

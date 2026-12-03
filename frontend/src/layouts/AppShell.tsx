@@ -24,6 +24,7 @@ const NAV_ITEMS = [
   { to: "/industries", label: "Industries", icon: Building2 },
   { to: "/use-cases", label: "Use Cases", icon: Layers },
   { to: "/use-cases/compare", label: "Compare", icon: GitCompare },
+  { to: "/finder", label: "AI Finder", icon: Compass },
   { to: "/technologies", label: "Technologies", icon: Cpu },
   { to: "/architectures", label: "Architectures", icon: Network },
   { to: "/repositories", label: "GitHub Repos", icon: GitBranch },
