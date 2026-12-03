@@ -1,67 +1,35 @@
 import React, { useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Download, FileText, Plus } from "lucide-react";
 import { api } from "../../services/api";
 import { Badge } from "../../components/Badges";
 
-interface ProjectDoc {
-  doc_code: string;
-  title: string;
-  content_markdown: string;
-  provenance_status: string;
-  version: number;
-}
-
-interface ProjectTask {
-  id: string;
-  phase: string;
-  title: string;
-  acceptance_criteria: string;
-  status: string;
-}
-
-interface ProjectDetail {
-  id: string;
-  name: string;
-  use_case_id: string | null;
-  scope: string;
-  status: string;
-  documents: ProjectDoc[];
-  tasks: ProjectTask[];
-}
-
 export const WorkspacePage: React.FC = () => {
   const qc = useQueryClient();
-  const [name, setName] = useState("Contact-Center Triage PoC");
-  const [useCaseId, setUseCaseId] = useState("customer-support-resolve-or-escalate");
+  const [params] = useSearchParams();
+  const preselectedUc = params.get("useCase") ?? "customer-support-resolve-or-escalate";
+
+  const [name, setName] = useState("New Engineering Blueprint PoC");
+  const [useCaseId, setUseCaseId] = useState(preselectedUc);
   const [scope, setScope] = useState("poc");
   const [activeProjectId, setActiveProjectId] = useState<string | null>(null);
   const [activeDocCode, setActiveDocCode] = useState("DOC-01");
   const [draftText, setDraftText] = useState<string | null>(null);
 
   const { data: useCases } = useQuery({ queryKey: ["use-cases", "all"], queryFn: () => api.useCases({}) });
-  const { data: projects } = useQuery({
-    queryKey: ["projects"],
-    queryFn: async () => (await fetch("/api/v1/projects")).json() as Promise<ProjectDetail[]>,
-  });
+  const { data: projects } = useQuery({ queryKey: ["projects"], queryFn: api.projects });
 
   const selectedId = activeProjectId ?? projects?.[0]?.id ?? null;
 
   const { data: activeProject } = useQuery({
     queryKey: ["project", selectedId],
-    queryFn: async () => (await fetch(`/api/v1/projects/${selectedId}`)).json() as Promise<ProjectDetail>,
+    queryFn: () => api.project(selectedId!),
     enabled: Boolean(selectedId),
   });
 
   const createMut = useMutation({
-    mutationFn: async () => {
-      const res = await fetch("/api/v1/projects", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, use_case_id: useCaseId || null, scope }),
-      });
-      return res.json() as Promise<ProjectDetail>;
-    },
+    mutationFn: () => api.createProject({ name, use_case_id: useCaseId || null, scope }),
     onSuccess: (p) => {
       qc.invalidateQueries({ queryKey: ["projects"] });
       setActiveProjectId(p.id);
@@ -71,18 +39,27 @@ export const WorkspacePage: React.FC = () => {
   });
 
   const saveDocMut = useMutation({
-    mutationFn: async ({ docCode, content }: { docCode: string; content: string }) => {
-      await fetch(`/api/v1/projects/${selectedId}/documents/${docCode}`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ content_markdown: content }),
-      });
-    },
+    mutationFn: ({ docCode, content }: { docCode: string; content: string }) =>
+      api.updateProjectDoc(selectedId!, docCode, content),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["project", selectedId] });
       setDraftText(null);
     },
   });
+
+  const downloadBundleMarkdown = () => {
+    if (!activeProject) return;
+    const combined = activeProject.documents
+      .map((d) => `${d.content_markdown}\n\n---\n`)
+      .join("\n");
+    const blob = new Blob([combined], { type: "text/markdown" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${activeProject.use_case_id ?? activeProject.id}-all-14-specs.md`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
 
   const currentDoc = activeProject?.documents.find((d) => d.doc_code === activeDocCode);
   const editorValue = draftText ?? currentDoc?.content_markdown ?? "";
@@ -93,23 +70,48 @@ export const WorkspacePage: React.FC = () => {
         <div>
           <h1 className="text-xl font-semibold text-slate-900">Engineering Workspace</h1>
           <p className="text-xs text-slate-600">
-            Generate all 14 standardized engineering documents (DOC-01..DOC-14) deterministically and export a coding kit ZIP.
+            Pre-seeded with sample projects. Generate all 14 engineering documents (DOC-01..DOC-14) and export full specs.
           </p>
         </div>
-        {selectedId && (
-          <a
-            href={`/api/v1/projects/${selectedId}/export`}
+        {activeProject && (
+          <button
+            type="button"
+            onClick={downloadBundleMarkdown}
             className="inline-flex items-center gap-1.5 rounded-md bg-slate-900 px-3.5 py-2 text-xs font-medium text-white hover:bg-slate-800"
           >
-            <Download className="h-3.5 w-3.5" /> Export Coding Kit ZIP
-          </a>
+            <Download className="h-3.5 w-3.5" /> Export All 14 Specs (.md)
+          </button>
         )}
       </div>
+
+      {/* Saved Projects Switcher */}
+      {projects && projects.length > 0 && (
+        <div className="flex flex-wrap gap-2">
+          {projects.map((p) => (
+            <button
+              key={p.id}
+              type="button"
+              onClick={() => {
+                setActiveProjectId(p.id);
+                setActiveDocCode("DOC-01");
+                setDraftText(null);
+              }}
+              className={`rounded-md border px-3 py-1.5 text-xs font-medium ${
+                selectedId === p.id
+                  ? "border-indigo-600 bg-indigo-50 text-indigo-700"
+                  : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+              }`}
+            >
+              {p.name} ({p.scope.toUpperCase()})
+            </button>
+          ))}
+        </div>
+      )}
 
       {/* Create Project Bar */}
       <section className="rounded-lg border border-slate-200 bg-white p-4 flex flex-wrap items-end gap-3 text-xs">
         <div className="flex-1 min-w-48">
-          <label className="block font-medium text-slate-700 mb-1">Project Name</label>
+          <label className="block font-medium text-slate-700 mb-1">New Project Name</label>
           <input
             value={name}
             onChange={(e) => setName(e.target.value)}
@@ -155,7 +157,6 @@ export const WorkspacePage: React.FC = () => {
 
       {activeProject && (
         <div className="grid gap-4 lg:grid-cols-4">
-          {/* Document List */}
           <aside className="rounded-lg border border-slate-200 bg-white p-3 space-y-1">
             <div className="text-xs font-semibold text-slate-700 px-2 pb-1 border-b border-slate-100">
               {activeProject.name} ({activeProject.scope.toUpperCase()})
@@ -182,7 +183,6 @@ export const WorkspacePage: React.FC = () => {
             ))}
           </aside>
 
-          {/* Split Editor */}
           <section className="lg:col-span-3 rounded-lg border border-slate-200 bg-white p-4 space-y-3">
             {currentDoc && (
               <>

@@ -1,5 +1,5 @@
 import React from "react";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { HashRouter, Route, Routes } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { AppShell } from "./layouts/AppShell";
 import { HomePage } from "./features/home/HomePage";
@@ -30,7 +30,7 @@ const queryClient = new QueryClient({
 
 export const App: React.FC = () => (
   <QueryClientProvider client={queryClient}>
-    <BrowserRouter>
+    <HashRouter>
       <Routes>
         <Route element={<AppShell />}>
           <Route path="/" element={<HomePage />} />
@@ -51,7 +51,7 @@ export const App: React.FC = () => (
           <Route path="/start" element={<StartPage />} />
         </Route>
       </Routes>
-    </BrowserRouter>
+    </HashRouter>
   </QueryClientProvider>
 );
 

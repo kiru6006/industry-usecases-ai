@@ -2,22 +2,7 @@ import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { useMutation } from "@tanstack/react-query";
 import { AlertTriangle, CheckCircle2, XCircle } from "lucide-react";
-
-interface AssessResult {
-  is_ai_recommended: boolean;
-  recommended_approach: string;
-  rationale: string;
-  suggested_patterns: string[];
-  matched_use_cases: { id: string; title: string; summary: string }[];
-}
-
-interface FeasibilityResult {
-  id: string;
-  weighted_score: number;
-  verdict: string;
-  is_ai_recommended: boolean;
-  regulatory_gates: string[];
-}
+import { api } from "../../services/api";
 
 const SITUATIONS = [
   { value: "fixed_rules", label: "Fixed business rules (deterministic)" },
@@ -49,31 +34,19 @@ export const FinderPage: React.FC = () => {
   });
 
   const assessMut = useMutation({
-    mutationFn: async () => {
-      const res = await fetch("/api/v1/ai/assess", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ industry, situation_type: situation, problem_statement: problem }),
-      });
-      return res.json() as Promise<AssessResult>;
-    },
+    mutationFn: () =>
+      api.assess({ industry, situation_type: situation, problem_statement: problem }),
   });
 
   const feasMut = useMutation({
-    mutationFn: async () => {
-      const res = await fetch("/api/v1/ai/feasibility", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          industry,
-          problem_statement: problem,
-          sensitivity,
-          irreversible_actions: irreversible,
-          ...dims,
-        }),
-      });
-      return res.json() as Promise<FeasibilityResult>;
-    },
+    mutationFn: () =>
+      api.feasibility({
+        industry,
+        problem_statement: problem,
+        sensitivity,
+        irreversible_actions: irreversible,
+        ...dims,
+      }),
   });
 
   return (

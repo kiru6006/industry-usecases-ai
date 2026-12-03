@@ -119,22 +119,133 @@ export const UseCaseDetailPage: React.FC = () => {
       {/* Tab Content Panel */}
       <section className="rounded-b-lg border border-t-0 border-slate-200 bg-white p-5 text-sm space-y-4">
         {activeTab === "overview" && (
-          <div className="grid gap-4 md:grid-cols-2">
-            <div>
-              <h2 className="text-xs font-semibold uppercase text-slate-500">Actors</h2>
-              <p className="mt-1">
-                <strong>Primary:</strong> {uc.actors.primary}
-              </p>
-              <p>
-                <strong>Approver:</strong> {uc.actors.approver}
-              </p>
+          <div className="space-y-5">
+            {/* What / Why / Problem / Solution / Outcome Grid */}
+            <div className="grid gap-4 md:grid-cols-2">
+              <div className="rounded-lg border border-slate-200 bg-slate-50 p-4 space-y-1.5">
+                <h2 className="text-xs font-semibold uppercase tracking-wide text-indigo-700">
+                  1. What It Is
+                </h2>
+                <p className="text-sm text-slate-800">{uc.summary}</p>
+                <div className="text-xs text-slate-600 pt-1">
+                  <strong>Primary Pattern:</strong>{" "}
+                  <span className="font-mono text-indigo-700">{uc.primary_pattern}</span> ·{" "}
+                  <strong>Primary User:</strong> {uc.actors.primary} ·{" "}
+                  <strong>Approver:</strong> {uc.actors.approver}
+                </div>
+              </div>
+
+              <div className="rounded-lg border border-slate-200 bg-slate-50 p-4 space-y-1.5">
+                <h2 className="text-xs font-semibold uppercase tracking-wide text-indigo-700">
+                  2. Why It Matters (AI Justification)
+                </h2>
+                <p className="text-sm text-slate-800">{uc.ai_assessment.necessity}</p>
+                <div className="text-xs text-slate-600 pt-1">
+                  <strong>Simpler Alternatives Considered:</strong>{" "}
+                  {uc.ai_assessment.alternatives.join("; ")}
+                </div>
+              </div>
+
+              <div className="rounded-lg border border-amber-200 bg-amber-50/50 p-4 space-y-1.5">
+                <h2 className="text-xs font-semibold uppercase tracking-wide text-amber-800">
+                  3. The Problem Today
+                </h2>
+                <p className="text-sm text-slate-800">
+                  <strong>Trigger ({uc.job.frequency}):</strong> {uc.job.trigger}
+                </p>
+                <p className="text-xs text-slate-700">
+                  <strong>Current Manual Workaround:</strong> {uc.job.current_workaround}
+                </p>
+              </div>
+
+              <div className="rounded-lg border border-emerald-200 bg-emerald-50/50 p-4 space-y-1.5">
+                <h2 className="text-xs font-semibold uppercase tracking-wide text-emerald-800">
+                  4. Proposed Solution & Human Gates
+                </h2>
+                <p className="text-sm text-slate-800">{uc.topology.handoff}</p>
+                <p className="text-xs text-slate-700">
+                  <strong>Human Gate:</strong> {uc.boundary.human_gates.join("; ")}
+                </p>
+              </div>
             </div>
-            <div>
-              <h2 className="text-xs font-semibold uppercase text-slate-500">Done When</h2>
-              <p className="mt-1 text-slate-700">{uc.job.done_when}</p>
+
+            {/* Expected Outcome */}
+            <div className="rounded-lg border border-indigo-200 bg-indigo-50/40 p-4 space-y-2">
+              <h2 className="text-xs font-semibold uppercase tracking-wide text-indigo-800">
+                5. Expected Outcome & Measurable Bar
+              </h2>
+              <p className="text-sm font-medium text-slate-900">{uc.job.done_when}</p>
+              <div className="grid gap-2 sm:grid-cols-2 pt-1">
+                {uc.evaluation.metrics.map((m) => (
+                  <div key={m.name} className="rounded border border-indigo-100 bg-white px-3 py-2 text-xs">
+                    <div className="font-mono font-semibold text-indigo-700">{m.name}</div>
+                    <div className="text-slate-700 mt-0.5">{m.demo_bar}</div>
+                  </div>
+                ))}
+              </div>
             </div>
+
+            {/* Basic Inputs Required to Build This App */}
+            <div className="rounded-lg border border-slate-300 bg-white p-4 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2">
+                <h2 className="text-xs font-semibold uppercase tracking-wide text-slate-900">
+                  6. Basic Inputs Required to Build This App (Week-One Blueprint)
+                </h2>
+                <Link
+                  to={`/workspace?useCase=${encodeURIComponent(uc.id)}`}
+                  className="rounded-md bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-indigo-700"
+                >
+                  Open in Workspace (14 Docs)
+                </Link>
+              </div>
+
+              <div className="grid gap-4 md:grid-cols-2 text-xs">
+                <div className="space-y-2">
+                  <div>
+                    <strong className="text-slate-800">Required Data Sources (Reads):</strong>
+                    <ul className="mt-1 list-disc pl-5 text-slate-700 space-y-0.5">
+                      {uc.boundary.reads.map((r) => (
+                        <li key={r}>{r}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div>
+                    <strong className="text-slate-800">Demo Dataset to Start Today:</strong>
+                    <p className="mt-0.5 text-slate-700">{uc.data.demo_dataset}</p>
+                  </div>
+                  <div>
+                    <strong className="text-slate-800">Minimum Tech Stack:</strong>
+                    <p className="mt-0.5 text-slate-700">{uc.stack.week_one}</p>
+                  </div>
+                </div>
+
+                <div className="space-y-2">
+                  <div>
+                    <strong className="text-emerald-700">Allowed Prompt Inputs:</strong>
+                    <ul className="mt-1 list-disc pl-5 text-slate-700 space-y-0.5">
+                      {uc.data.prompt_allowed.map((p) => (
+                        <li key={p}>{p}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div>
+                    <strong className="text-rose-700">Forbidden Inputs (Never Pass to Model):</strong>
+                    <ul className="mt-1 list-disc pl-5 text-slate-700 space-y-0.5">
+                      {uc.data.prompt_forbidden.map((p) => (
+                        <li key={p}>{p}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div>
+                    <strong className="text-slate-800">Week-One Deliverable:</strong>
+                    <p className="mt-0.5 text-slate-700">{uc.week_one.deliverable}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
             {uc.sector_context && (
-              <div className="md:col-span-2 rounded border border-slate-200 bg-slate-50 p-3 text-xs space-y-1">
+              <div className="rounded border border-slate-200 bg-slate-50 p-3 text-xs space-y-1">
                 <div className="font-semibold text-slate-800">
                   Sector Context: {uc.sector_context.name} ({uc.sector_context.id})
                 </div>

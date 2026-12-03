@@ -183,7 +183,7 @@ export const AppShell: React.FC = () => {
             </button>
           </div>
           <div className="text-xs text-slate-500 hidden sm:block">
-            Git-First Knowledge Lake · Phase 2 MVP
+            Git-First Knowledge Lake · {health?.database_dialect === "static-snapshot" ? "GitHub Pages Demo" : "SQLite Live"}
           </div>
         </header>
 

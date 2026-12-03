@@ -1,61 +1,35 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { api } from "../../services/api";
 import { Badge } from "../../components/Badges";
-
-interface ExperimentOut {
-  id: string;
-  name: string;
-  model_name: string;
-  temperature: number | null;
-  baseline_name: string;
-  execution_type: string;
-  blocking_failure_occurred: boolean;
-  deployment_decision: string;
-  metrics: { layer: string; metric_name: string; measured_value: number; target_bar: string; passed: boolean }[];
-}
 
 export const EvaluationPage: React.FC = () => {
   const qc = useQueryClient();
-  const [name, setName] = useState("Week-1 Golden Set Run #1");
+  const [name, setName] = useState("Week-1 Golden Set Run #2");
   const [modelName, setModelName] = useState("qwen2.5:7b-instruct");
   const [baseline, setBaseline] = useState("Keyword router baseline");
   const [execType, setExecType] = useState<"real" | "simulated">("real");
   const [blocking, setBlocking] = useState(false);
 
-  const { data: layers } = useQuery({
-    queryKey: ["eval-layers"],
-    queryFn: async () =>
-      (await fetch("/api/v1/evaluations/layers")).json() as Promise<
-        { id: string; order: number; name: string; focus: string }[]
-      >,
-  });
-  const { data: experiments } = useQuery({
-    queryKey: ["eval-experiments"],
-    queryFn: async () =>
-      (await fetch("/api/v1/evaluations/experiments")).json() as Promise<ExperimentOut[]>,
-  });
+  const { data: layers } = useQuery({ queryKey: ["eval-layers"], queryFn: api.evalLayers });
+  const { data: experiments } = useQuery({ queryKey: ["eval-experiments"], queryFn: api.evalExperiments });
 
   const recordMut = useMutation({
-    mutationFn: async () => {
-      await fetch("/api/v1/evaluations/experiments", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          use_case_id: "customer-support-resolve-or-escalate",
-          name,
-          model_name: modelName,
-          temperature: 0.0,
-          baseline_name: baseline,
-          execution_type: execType,
-          blocking_failure_occurred: blocking,
-          metrics: [
-            { layer: "agent", metric_name: "escalation_precision", measured_value: 0.96, target_bar: ">=0.95", passed: true },
-            { layer: "generation", metric_name: "policy_grounding", measured_value: 0.98, target_bar: ">=0.95", passed: true },
-          ],
-        }),
-      });
-    },
+    mutationFn: () =>
+      api.createExperiment({
+        use_case_id: "customer-support-resolve-or-escalate",
+        name,
+        model_name: modelName,
+        temperature: 0.0,
+        baseline_name: baseline,
+        execution_type: execType,
+        blocking_failure_occurred: blocking,
+        metrics: [
+          { layer: "agent", metric_name: "escalation_precision", measured_value: 0.96, target_bar: ">=0.95", passed: true },
+          { layer: "generation", metric_name: "policy_grounding", measured_value: 0.98, target_bar: ">=0.95", passed: true },
+        ],
+      }),
     onSuccess: () => qc.invalidateQueries({ queryKey: ["eval-experiments"] }),
   });
 
@@ -138,14 +112,7 @@ export const EvaluationPage: React.FC = () => {
 };
 
 export const LearningPage: React.FC = () => {
-  const { data } = useQuery({
-    queryKey: ["learning-paths"],
-    queryFn: async () =>
-      (await fetch("/api/v1/learning-paths")).json() as Promise<{
-        layers: { layer: number; title: string; topics: string[] }[];
-        roles: { role: string; focus: string; recommended_use_cases: string[] }[];
-      }>,
-  });
+  const { data } = useQuery({ queryKey: ["learning-paths"], queryFn: api.learningPaths });
 
   return (
     <div className="space-y-6">

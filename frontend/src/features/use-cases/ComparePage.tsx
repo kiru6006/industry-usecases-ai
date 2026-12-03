@@ -4,33 +4,24 @@ import { useQuery } from "@tanstack/react-query";
 import { api } from "../../services/api";
 import { SensitivityBadge, TierBadge } from "../../components/Badges";
 
+const DEFAULT_COMPARE_IDS = [
+  "customer-support-resolve-or-escalate",
+  "clinical-discharge-followup-brief",
+  "cyber-vulnerability-prioritization",
+];
+
 export const ComparePage: React.FC = () => {
   const [params] = useSearchParams();
-  const ids = (params.get("ids") ?? "")
+  const rawIds = (params.get("ids") ?? "")
     .split(",")
     .map((s) => s.trim())
     .filter(Boolean);
+  const ids = rawIds.length >= 2 ? rawIds : DEFAULT_COMPARE_IDS;
 
   const { data, isLoading } = useQuery({
     queryKey: ["compare", ids],
     queryFn: () => api.compareUseCases(ids),
-    enabled: ids.length >= 2,
   });
-
-  if (ids.length < 2) {
-    return (
-      <div className="rounded-lg border border-slate-200 bg-white p-6 space-y-2">
-        <h1 className="text-lg font-semibold text-slate-900">Compare Use Cases</h1>
-        <p className="text-sm text-slate-600">
-          Select 2 to 4 use cases in the{" "}
-          <Link to="/use-cases" className="text-indigo-600 hover:underline">
-            Use Case Library
-          </Link>{" "}
-          to compare boundaries, topologies, human gates, and evaluation bars side by side.
-        </p>
-      </div>
-    );
-  }
 
   if (isLoading) return <div className="text-sm text-slate-500">Loading comparison...</div>;
 
