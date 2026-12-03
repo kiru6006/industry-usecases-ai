@@ -1,18 +1,18 @@
-# Front matter for templates/use-case.md and future content/use-cases/<id>.md.
+# Front matter for templates/use-case.md and future knowledge/use-cases/<id>.md.
 # The markdown body carries the narrative. This schema is the part a future app indexes.
 # Unknown keys are rejected. Omitted optional keys are empty, not implied.
 
 id: string # kebab-case, stable, unique. Never rename; supersede with supersedes.
 title: string
 summary: string # one sentence a senior engineer can repeat
-industry: string # slug from docs/TAXONOMY.md
+industry: string # slug from docs/02-industry-taxonomy.md
 sector: string # slug from that industry
 status: enum [draft, review, ready]
 difficulty: enum [beginner, intermediate, advanced]
 sensitivity: enum [public, internal, confidential, regulated]
 
 patterns:
-  type: string[] # slugs from SPEC.md § Patterns. First entry is the primary pattern.
+  type: string[] # slugs from docs/01-product-spec-and-prd.md § 4.2. First entry is the primary pattern.
   min: 1
 
 frameworks:

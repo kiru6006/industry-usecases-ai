@@ -1,40 +1,49 @@
-# Industry Agent Studio
+# Industry Agent Studio (AI UseCase Atlas)
 
-A catalog of AI-agent use cases organized by industry and sector, written so an engineer can start building. Each use case is a dossier: the job, the system boundary, the agent topology, the data the model may see, the evaluation, and a one-week slice.
+An industry-oriented AI Use Case Intelligence and Engineering Platform — uniting **Git-first, safety-hardened engineering dossiers** with a **compiled relational discovery and workspace platform**. Every use case defines the business job, system boundary, AI suitability (including when *not* to use AI), agent/ML pattern, human gates, evaluation bar, and week-one slice.
 
-This repository is the specification and the dossier template. The browseable app comes after the content contract is stable.
+**Default Tech Stack:** React 19 (TypeScript, Vite, Tailwind CSS, shadcn/ui) · Python 3.12 (FastAPI, SQLAlchemy 2.0, Pydantic v2) · SQLite (WAL + FTS5 default; PostgreSQL + pgvector optional scale-up).
 
-## Read this first
+## Documentation Map
 
-| If you are… | Start here |
-|---|---|
-| Deciding what the product is | [docs/SPEC.md](docs/SPEC.md) |
-| Choosing an industry and a sector | [docs/TAXONOMY.md](docs/TAXONOMY.md) |
-| About to write or build a use case | [docs/ENGINEER-START.md](docs/ENGINEER-START.md) |
-| Filling in a dossier | [templates/use-case.md](templates/use-case.md) and [templates/use-case.schema.yaml](templates/use-case.schema.yaml) |
+Read in order:
 
-## What this is modeled on
+| # | Document | Covers |
+|---|---|---|
+| **01** | [docs/01-product-spec-and-prd.md](docs/01-product-spec-and-prd.md) | Unified product spec, 16 modules, 12 AI tech categories, 18 patterns (8 agent topologies), 10 dossier rules, and 30-min engineer start guide |
+| **02** | [docs/02-industry-taxonomy.md](docs/02-industry-taxonomy.md) | 30 configurable industries, 61+ canonical sectors (buyers, systems of record, sensitivity, first jobs), and 18 cross-industry business functions |
+| **03** | [docs/03-system-architecture-and-stack.md](docs/03-system-architecture-and-stack.md) | Full-stack architecture: React 19 frontend, FastAPI modular monolith, SQLite WAL + FTS5 schema (13 entity groups), and `/api/v1/*` REST/SSE API |
+| **04** | [docs/04-security-governance-and-devops.md](docs/04-security-governance-and-devops.md) | OWASP LLM / NIST AI RMF threat model, L0–L4 verification, 10 domain safety rules, zero-key local dev, Docker Compose, CI/CD, SQLite backup |
+| **05** | [docs/05-implementation-plan.md](docs/05-implementation-plan.md) | Architecture Decision Records (ADRs), 8 testable implementation phases (Phases 0–7), content seeding waves, and risk register |
 
-Three public catalogs shaped the map, and this repo does not copy them:
+## Authoring Templates
 
-- [ashishpatel26/500-AI-Agents-Projects](https://github.com/ashishpatel26/500-AI-Agents-Projects) — industry rows, framework rows, and small runnable agents with `metadata.yaml`.
-- [NageshMashette/AwesomeAIAgentUseCases](https://github.com/NageshMashette/AwesomeAIAgentUseCases) — one flagship use case for each of 18 industries.
-- [fetchai/innovation-lab-examples](https://github.com/fetchai/innovation-lab-examples) — runnable agents grouped by capability: uAgents, agent-to-agent, MCP, payments, RAG, browser control, Web3.
+- [templates/use-case.md](templates/use-case.md) — Canonical dossier template (copy for every build-ready use case)
+- [templates/use-case.schema.yaml](templates/use-case.schema.yaml) — Front-matter schema reference (formalized into JSON Schema 2020-12 in Phase 0)
 
-Those pages answer “what exists.” A dossier answers “what to build first, what the agent is allowed to touch, and how you know the demo worked.”
+## Reference Source Catalogs
 
-## Layout
+Three public catalogs informed the industry map, framework vocabulary, and capability patterns (this repo writes original dossiers and does not vendor upstream text):
+
+- [ashishpatel26/500-AI-Agents-Projects](https://github.com/ashishpatel26/500-AI-Agents-Projects) — framework tags, difficulty, and 5-file runnable agent shape (`metadata.yaml`).
+- [NageshMashette/AwesomeAIAgentUseCases](https://github.com/NageshMashette/AwesomeAIAgentUseCases) — flagship use case map across industries.
+- [fetchai/innovation-lab-examples](https://github.com/fetchai/innovation-lab-examples) — capability axis: uAgents, A2A, MCP, payments, RAG, browser dry-runs.
+
+## Repository Layout
 
 ```text
-docs/SPEC.md                  product and engineering contract
-docs/TAXONOMY.md              industries, sectors, and the first job in each
-docs/ENGINEER-START.md        how to pick, specify, and slice a build
-templates/use-case.md         dossier you copy for every use case
-templates/use-case.schema.yaml
+README.md
+docs/
+├── 01-product-spec-and-prd.md
+├── 02-industry-taxonomy.md
+├── 03-system-architecture-and-stack.md
+├── 04-security-governance-and-devops.md
+└── 05-implementation-plan.md
+templates/
+├── use-case.md
+└── use-case.schema.yaml
 ```
-
-Finished dossiers will live in `content/use-cases/<id>.md` once they meet the definition of done in the spec. Do not add that tree for a half-specified idea.
 
 ## Status
 
-Spec and template only. No web app, no seeded dossiers, no runtime agents.
+Specifications and templates complete. No application code implemented yet — ready for Phase 0 confirmation.

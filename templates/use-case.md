@@ -62,11 +62,11 @@ related: []
 ---
 
 <!--
-Copy this file to content/use-cases/<id>.md when the dossier is real.
+Copy this file to knowledge/use-cases/<id>.md when the dossier is real.
 Delete this comment. Keep the front matter valid against templates/use-case.schema.yaml.
 Write the body for a senior engineer who will implement the week-one slice.
-Industry and sector slugs come from docs/TAXONOMY.md.
-Pattern slugs come from docs/SPEC.md.
+Industry and sector slugs come from docs/02-industry-taxonomy.md.
+Pattern slugs come from docs/01-product-spec-and-prd.md.
 -->
 
 # <title>
