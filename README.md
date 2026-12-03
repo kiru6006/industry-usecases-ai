@@ -44,6 +44,27 @@ templates/
 └── use-case.schema.yaml
 ```
 
+## Quick Start (Zero Paid API Keys)
+
+```bash
+# 1. Validate knowledge & compile SQLite WAL + FTS5 database
+uv sync
+uv run python scripts/validate_knowledge.py
+uv run python scripts/compile_knowledge.py
+
+# 2. Start FastAPI backend (http://127.0.0.1:8000/docs)
+uv run uvicorn backend.app.main:app --reload --port 8000
+
+# 3. Start React 19 + Vite frontend (http://localhost:5173)
+npm --prefix frontend install
+npm --prefix frontend run dev
+```
+
+Or run containerized via Docker Compose (`http://localhost:8080`):
+```bash
+docker compose up --build
+```
+
 ## Status
 
-Specifications and templates complete. No application code implemented yet — ready for Phase 0 confirmation.
+Phases 0–7 implemented and verified: Git-first knowledge lake + JSON Schema 2020-12 Policy Validator, FastAPI modular monolith + SQLite WAL/FTS5, React 19 P0–P1 SPA (Industries, 12-Tab Dossiers, Compare, Technologies, Architectures, GitHub Repos, Datasets, AI Opportunity Finder, Engineering Workspace `DOC-01..14` + ZIP exporter, 8-Layer Evaluation Lab, Learning Roadmaps, Admin Review Queue), Docker Compose, and GitHub Actions CI.
