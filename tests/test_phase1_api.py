@@ -36,8 +36,8 @@ def test_compiler_is_idempotent(temp_db_url: str):
     assert first.industries == 32
     assert first.sectors == 61
     assert first.business_functions == 18
-    assert first.use_cases == 3
-    assert first.versions_created == 3
+    assert first.use_cases == 12
+    assert first.versions_created == 12
     assert second.compile_hash == first.compile_hash
     assert second.versions_created == 0
 
@@ -51,7 +51,7 @@ def test_health_endpoint(client: TestClient):
     assert body["llm_provider"] == "none"
     assert body["industries_count"] == 32
     assert body["sectors_count"] == 61
-    assert body["use_cases_count"] == 3
+    assert body["use_cases_count"] == 12
 
 
 def test_industries_and_detail(client: TestClient):
@@ -74,8 +74,24 @@ def test_use_cases_filtering_and_detail(client: TestClient):
     res = client.get("/api/v1/use-cases?sensitivity=regulated")
     assert res.status_code == 200
     body = res.json()
-    assert body["total"] == 1
-    assert body["items"][0]["id"] == "clinical-discharge-followup-brief"
+    assert body["total"] == 3
+    ids = {item["id"] for item in body["items"]}
+    assert "clinical-discharge-followup-brief" in ids
+    assert "legal-nda-clause-extraction" in ids
+    assert "hr-resume-skill-evidence-screen" in ids
+
+    all_res = client.get("/api/v1/use-cases?limit=50").json()
+    patterns = {item["primary_pattern"] for item in all_res["items"]}
+    assert {
+        "single-tool-agent",
+        "extract-cite-verify",
+        "retrieve-draft-escalate",
+        "role-crew",
+        "supervisor",
+        "solver-backed",
+        "counterparty",
+        "ui-operator",
+    }.issubset(patterns)
 
     detail = client.get("/api/v1/use-cases/cyber-vulnerability-prioritization")
     assert detail.status_code == 200
