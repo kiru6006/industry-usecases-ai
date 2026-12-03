@@ -1,0 +1,11 @@
+title: customer-support-resolve-or-escalate
+dossier: knowledge/use-cases/customer-support-resolve-or-escalate.md
+language: python
+framework: langgraph
+industry: customer-service
+sector: contact-center
+difficulty: intermediate
+llm: deterministic-local-or-ollama
+entrypoint: agent.py
+eval_command: python eval.py
+requirements: requirements.txt
