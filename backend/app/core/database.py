@@ -40,7 +40,7 @@ def build_engine(database_url: str) -> Engine:
 def init_database(engine: Engine) -> None:
     """Create relational tables and SQLite FTS5 virtual search index."""
     # Import models to register metadata before create_all
-    from backend.app.models import catalog, ecosystem  # noqa: F401
+    from backend.app.models import catalog, ecosystem, workspace  # noqa: F401
 
     Base.metadata.create_all(bind=engine)
     if engine.dialect.name == "sqlite":

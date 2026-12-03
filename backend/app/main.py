@@ -18,6 +18,7 @@ from backend.app.models.catalog import CompileMetadata
 from backend.app.modules.catalog.router import router as catalog_router
 from backend.app.modules.ecosystem.router import router as ecosystem_router
 from backend.app.modules.finder.router import router as finder_router
+from backend.app.modules.workspace.router import router as workspace_router
 
 
 def create_app(
@@ -77,6 +78,7 @@ def create_app(
     app.include_router(catalog_router)
     app.include_router(ecosystem_router)
     app.include_router(finder_router)
+    app.include_router(workspace_router)
     return app
 
 

@@ -7,6 +7,7 @@ import {
   Compass,
   Cpu,
   Database,
+  FolderKanban,
   GitBranch,
   GitCompare,
   Home,
@@ -29,6 +30,7 @@ const NAV_ITEMS = [
   { to: "/architectures", label: "Architectures", icon: Network },
   { to: "/repositories", label: "GitHub Repos", icon: GitBranch },
   { to: "/datasets", label: "Datasets", icon: Database },
+  { to: "/workspace", label: "Workspace", icon: FolderKanban },
   { to: "/admin", label: "Admin Queue", icon: ShieldCheck },
   { to: "/start", label: "Engineer Start", icon: BookOpen },
 ];

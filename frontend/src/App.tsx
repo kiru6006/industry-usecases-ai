@@ -8,6 +8,7 @@ import { UseCasesPage } from "./features/use-cases/UseCasesPage";
 import { UseCaseDetailPage } from "./features/use-cases/UseCaseDetailPage";
 import { ComparePage } from "./features/use-cases/ComparePage";
 import { FinderPage } from "./features/finder/FinderPage";
+import { WorkspacePage } from "./features/workspace/WorkspacePage";
 import { StartPage } from "./features/start/StartPage";
 import {
   AdminReviewsPage,
@@ -42,6 +43,7 @@ export const App: React.FC = () => (
           <Route path="/architectures" element={<ArchitecturesPage />} />
           <Route path="/repositories" element={<RepositoriesPage />} />
           <Route path="/datasets" element={<DatasetsPage />} />
+          <Route path="/workspace" element={<WorkspacePage />} />
           <Route path="/admin" element={<AdminReviewsPage />} />
           <Route path="/start" element={<StartPage />} />
         </Route>
